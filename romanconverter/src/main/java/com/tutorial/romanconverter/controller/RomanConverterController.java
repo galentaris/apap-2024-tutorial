@@ -17,14 +17,26 @@ import com.tutorial.romanconverter.model.RomanConverter;
 
 @Controller
 public class RomanConverterController {
-
+    public boolean isValidRoman(String roman) {
+        return roman.toUpperCase().matches("^[IVXLCDM]+$");
+    }    
 
     @GetMapping(value = "/")
     public String home(Model model) {
         return "view-home.html";
     }
 
+    @GetMapping(value = "/about-me")
+    public String aboutme(Model model) {
+        model.addAttribute("nama", "Galen Taris Bariqi");
+        model.addAttribute("npm", "2206029052");
+        return "about-me.html";
+    }
+
     private String getRomanConverterPage(String roman, Model model) {
+        if (!isValidRoman(roman)) {
+            return "error.html";
+        }
         final RomanConverter romanConverter = new RomanConverter(roman);
         model.addAttribute("romanConverter", romanConverter);
         return "view-conversion-result.html";
@@ -47,7 +59,6 @@ public class RomanConverterController {
         return "form.html";
     }
 
-
     @PostMapping(value = "/convert")
     public String postRomanConverterWithView(
         @ModelAttribute RequestDTO requestDTO, Model model
@@ -55,8 +66,6 @@ public class RomanConverterController {
         String romanFromView = requestDTO.getRoman();
         return getRomanConverterPage(romanFromView, model);
     }
-
-
 }
 
 
