@@ -31,7 +31,10 @@
                         <br><br>
 
                         Status: <br>
-                        <input required class="form-control" type="text" th:field="*{status}"/>
+                        <select class="form-control" th:field="*{status}">
+                            <option value="Ongoing">On Going</option>
+                            <option value="Finished">Finished</option>
+                        </select>
                         <br><br>
 
                         Developer: <br>

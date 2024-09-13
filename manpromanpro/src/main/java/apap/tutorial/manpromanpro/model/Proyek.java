@@ -68,5 +68,15 @@ public class Proyek {
         this.developer = developer;
     }
     
+    public boolean compareDate(Date tanggalMulai, Date tanggalSelesai) {
+        int comparison = tanggalMulai.compareTo(tanggalSelesai);
+
+        //Saat tanggalMulai lebih dari tanggalSelesai
+        if (comparison > 0) {
+            return true;
+        }
+
+        return false;
+    }
 
 }

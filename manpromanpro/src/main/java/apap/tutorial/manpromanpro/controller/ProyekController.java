@@ -1,6 +1,8 @@
 package apap.tutorial.manpromanpro.controller;
 
+import java.text.SimpleDateFormat;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +47,11 @@ public class ProyekController {
         // Membuat objek proyek baru dengan data dari DTO
         var proyek = new Proyek(idProyek, proyekDTO.getNama(), proyekDTO.getTanggalMulai(), 
                                 proyekDTO.getTanggalSelesai(), proyekDTO.getStatus(), proyekDTO.getDeveloper());
-        
+        //Saat tanggal Mulai lebih dari tanggal selesai
+        if (proyek.compareDate(proyekDTO.getTanggalMulai(), proyekDTO.getTanggalSelesai())) {
+            return "error-date";
+        }
+
         // Memanggil service untuk menambahkan proyek
         proyekService.createProyek(proyek);
 
@@ -85,8 +91,15 @@ public class ProyekController {
         // Mengambil proyek berdasarkan id
         var proyek = proyekService.getProyekById(id);
 
+        SimpleDateFormat sdf = new SimpleDateFormat("dd MMMM yyyy", new Locale("in", "ID"));
+
+        String formattedTanggalMulai = sdf.format(proyek.getTanggalMulai());
+        String formattedTanggalSelesai = sdf.format(proyek.getTanggalSelesai());
+
         // Add proyek ke 'proyek' untuk dirender di thymeleaf
         model.addAttribute("proyek", proyek);
+        model.addAttribute("formattedTanggalMulai", formattedTanggalMulai);
+        model.addAttribute("formattedTanggalSelesai", formattedTanggalSelesai);
 
         return "view-proyek";
     }
@@ -125,6 +138,11 @@ public class ProyekController {
         var proyek = proyekService.getProyekById(id);
 
         proyekService.updateProyek(proyek, proyekDTO.getNama(), proyekDTO.getTanggalMulai(), proyekDTO.getTanggalSelesai(), proyekDTO.getStatus(), proyekDTO.getDeveloper());
+
+        //Saat tanggal Mulai lebih dari tanggal selesai
+        if (proyek.compareDate(proyekDTO.getTanggalMulai(), proyekDTO.getTanggalSelesai())) {
+            return "error-date";
+        }
 
         model.addAttribute("proyek", proyek);
 
