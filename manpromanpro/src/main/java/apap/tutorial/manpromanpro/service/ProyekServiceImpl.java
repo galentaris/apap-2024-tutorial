@@ -24,14 +24,12 @@ public class ProyekServiceImpl implements ProyekService {
 
     @Override
     public Proyek getProyekById(UUID id) {
-        Proyek temp = null;
-
         for (Proyek i: listProyek) {
-            if (i.getId() == id) {
-                temp = i;
+            if (i.getId().equals(id)) {
+                return i;
             }
         }
 
-        return temp;
+        return null;
     }
 }
