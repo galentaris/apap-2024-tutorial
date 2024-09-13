@@ -1,16 +1,17 @@
 package apap.tutorial.manpromanpro.model;
 
+import java.util.Date;
 import java.util.UUID;
 
 public class Proyek {
     UUID id;
     String nama;
-    String tanggalMulai;
-    String tanggalSelesai;
+    Date tanggalMulai;
+    Date tanggalSelesai;
     String status;
     String developer;
 
-    public Proyek(UUID id, String nama, String tanggalMulai, String tanggalSelesai, String status, String developer) {
+    public Proyek(UUID id, String nama, Date tanggalMulai, Date tanggalSelesai, String status, String developer) {
         this.id = id;
         this.nama = nama;
         this.tanggalMulai = tanggalMulai;
@@ -35,19 +36,19 @@ public class Proyek {
         this.nama = nama;
     }
 
-    public String getTanggalMulai() {
+    public Date getTanggalMulai() {
         return tanggalMulai;
     }
 
-    public void setTanggalMulai(String tanggalMulai) {
+    public void setTanggalMulai(Date tanggalMulai) {
         this.tanggalMulai = tanggalMulai;
     }
 
-    public String getTanggalSelesai() {
+    public Date getTanggalSelesai() {
         return tanggalSelesai;
     }
     
-    public void setTanggalSelesai(String tanggalSelesai) {
+    public void setTanggalSelesai(Date tanggalSelesai) {
         this.tanggalSelesai = tanggalSelesai;
     }
     

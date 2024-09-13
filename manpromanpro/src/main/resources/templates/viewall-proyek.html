@@ -20,7 +20,12 @@
                     <div class="card-body">
                         <h5 th:text="${proyek.nama}" class="card-title"></h5>
                         <h6 th:text="'Developed by : ' + ${proyek.developer}" class="card-subtitle mb-2"></h6>
-                        <a type="button" class="btn btn-md btn-primary" th:href="@{/proyek?id={idProyek}(idProyek=${proyek.id})}">Detail</a>
+                        <a type="button" class="btn btn-md btn-primary" th:href="@{'/proyek/' + ${proyek.id}}">Detail</a>
+                        <a type="button" class="btn btn-md btn-warning" th:href="@{'/proyek/' + ${proyek.id} + '/update'}">Ubah</a>
+                        <a type="button" class="btn btn-md btn-danger" th:href="@{'/proyek/' + ${proyek.id} + '/delete'}">Hapus</a>
+                        
+                        <!-- requestparam -->
+                        <!-- <a type="button" class="btn btn-md btn-primary" th:href="@{/proyek?id={idProyek}(idProyek=${proyek.id})}">Detail</a> -->
                     </div>
                 </div>
             </div>

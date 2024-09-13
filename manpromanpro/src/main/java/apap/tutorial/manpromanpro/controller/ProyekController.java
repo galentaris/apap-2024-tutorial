@@ -8,7 +8,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import apap.tutorial.manpromanpro.controller.DTO.ProyekDTO;
@@ -66,8 +69,19 @@ public class ProyekController {
         return "viewall-proyek";
     }
 
-    @GetMapping("/proyek")
-    public String detailProyek(@RequestParam(value = "id") UUID id, Model model) {
+    // @GetMapping("/proyek")
+    // public String detailProyek(@RequestParam(value = "id") UUID id, Model model) {
+    //     // Mengambil proyek berdasarkan id
+    //     var proyek = proyekService.getProyekById(id);
+
+    //     // Add proyek ke 'proyek' untuk dirender di thymeleaf
+    //     model.addAttribute("proyek", proyek);
+
+    //     return "view-proyek";
+    // }
+
+    @GetMapping("/proyek/{id}")
+    public String detailProyek(@PathVariable(value = "id") UUID id, Model model) {
         // Mengambil proyek berdasarkan id
         var proyek = proyekService.getProyekById(id);
 
@@ -77,5 +91,53 @@ public class ProyekController {
         return "view-proyek";
     }
 
+    @GetMapping("/proyek/{id}/update")
+    public String updateProyekForm(@PathVariable(value = "id") UUID id, Model model) {
+        var proyekDTO = new ProyekDTO();
+        var proyek = proyekService.getProyekById(id);
 
+        proyekDTO.setId(id);
+        proyekDTO.setNama(proyek.getNama());
+        proyekDTO.setTanggalMulai(proyek.getTanggalMulai());
+        proyekDTO.setTanggalSelesai(proyek.getTanggalSelesai());
+        proyekDTO.setStatus(proyek.getStatus());
+        proyekDTO.setDeveloper(proyek.getDeveloper());
+
+        model.addAttribute("proyekDTO", proyekDTO);
+        model.addAttribute("proyek", proyek);
+
+        return "form-update-proyek";
+    }
+
+    // @GetMapping("/proyek/update")
+    // public String successUpdateProyek(@PathVariable(value = "id") UUID id, Model model) {
+    //     var proyekDTO = new ProyekDTO();
+    //     var proyek = proyekService.getProyekById(id);
+
+    //     model.addAttribute("proyekDTO", proyekDTO);
+    //     model.addAttribute("proyek", proyek);
+
+    //     return "success-update-proyek";
+    // }
+
+    @PostMapping("/proyek/{id}/update") 
+    public String updateProyek(@PathVariable(value = "id") UUID id, @ModelAttribute ProyekDTO proyekDTO, Model model) {
+        var proyek = proyekService.getProyekById(id);
+
+        proyekService.updateProyek(proyek, proyekDTO.getNama(), proyekDTO.getTanggalMulai(), proyekDTO.getTanggalSelesai(), proyekDTO.getStatus(), proyekDTO.getDeveloper());
+
+        model.addAttribute("proyek", proyek);
+
+        return "success-update-proyek";
+    }
+
+    @GetMapping("/proyek/{id}/delete")
+    public String deleteProyekPage(@PathVariable(value = "id") UUID id, Model model) {
+        var proyek = proyekService.getProyekById(id);
+
+        proyekService.deleteProyek(proyek);
+
+        model.addAttribute("proyek", proyek);
+        return "success-delete-proyek";
+    }
 }
