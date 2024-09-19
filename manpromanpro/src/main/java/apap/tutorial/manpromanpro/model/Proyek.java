@@ -1,82 +1,57 @@
 package apap.tutorial.manpromanpro.model;
 
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "proyek")
 public class Proyek {
-    UUID id;
-    String nama;
-    Date tanggalMulai;
-    Date tanggalSelesai;
-    String status;
-    String developer;
+    @Id
+    private UUID id = UUID.randomUUID();
 
-    public Proyek(UUID id, String nama, Date tanggalMulai, Date tanggalSelesai, String status, String developer) {
-        this.id = id;
-        this.nama = nama;
-        this.tanggalMulai = tanggalMulai;
-        this.tanggalSelesai = tanggalSelesai;
-        this.status = status;
-        this.developer = developer;
-    }
+    @NotNull
+    @Size(max = 30)
+    @Column(name = "nama", nullable = false)
+    private String nama;
 
-    public UUID getId() {
-        return id;
-    }
+    @NotNull
+    @Column(name = "deskripsi", columnDefinition = "TEXT", nullable = false)
+    private String deskripsi;
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @Column(name = "tanggal_mulai", columnDefinition = "DATE", nullable = false)
+    private Date tanggalMulai;
 
-    public String getNama() {
-        return nama;
-    }
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @Column(name = "tanggal_selesai", columnDefinition = "DATE", nullable = false)
+    private Date tanggalSelesai;
 
-    public void setNama(String nama) {
-        this.nama = nama;
-    }
+    @NotNull
+    @Size(max = 30)
+    @Column(name = "status", nullable = false)
+    private String status;
 
-    public Date getTanggalMulai() {
-        return tanggalMulai;
-    }
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_developer", referencedColumnName = "id")
+    private Developer developer;
 
-    public void setTanggalMulai(Date tanggalMulai) {
-        this.tanggalMulai = tanggalMulai;
-    }
-
-    public Date getTanggalSelesai() {
-        return tanggalSelesai;
-    }
-    
-    public void setTanggalSelesai(Date tanggalSelesai) {
-        this.tanggalSelesai = tanggalSelesai;
-    }
-    
-    public String getStatus() {
-        return status;
-    }
-    
-    public void setStatus(String status) {
-        this.status = status;
-    }
-    
-    public String getDeveloper() {
-        return developer;
-    }
-    
-    public void setDeveloper(String developer) {
-        this.developer = developer;
-    }
-    
-    public boolean compareDate(Date tanggalMulai, Date tanggalSelesai) {
-        int comparison = tanggalMulai.compareTo(tanggalSelesai);
-
-        //Saat tanggalMulai lebih dari tanggalSelesai
-        if (comparison > 0) {
-            return true;
-        }
-
-        return false;
-    }
-
+    @ManyToMany
+    @JoinTable(name = "pekerja_proyek", joinColumns = @JoinColumn(name = "id_proyek"),
+               inverseJoinColumns = @JoinColumn(name = "id_pekerja"))
+    List<Pekerja> listPekerja;
 }
