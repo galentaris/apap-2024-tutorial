@@ -172,3 +172,77 @@ https://docs.spring.io/spring-framework/docs/4.3.20.RELEASE/spring-framework-ref
 
 ### Apa yang belum saya pahami
 - Passing value menggunakan thymeleaf
+
+
+## Tutorial 3
+### Apa yang telah saya pelajari hari ini
+Saya mempelajari tentang bagaimana menggunakan JPA (Java Persistence API) dalam project Spring Boot untuk mengelola database relasional dengan lebih efisien. Saya belajar cara membuat relasi antar-entitas menggunakan anotasi JPA seperti @OneToMany, @ManyToOne, dan @ManyToMany untuk memetakan relasi satu-ke-banyak, banyak-ke-satu, dan banyak-ke-banyak di antara model seperti Developer, Proyek, dan Pekerja. Saya juga mempelajari cara menggunakan JPA Repository untuk mengabstraksi operasi CRUD tanpa perlu menulis kode boilerplate, serta bagaimana melakukan query secara otomatis menggunakan query methods. Selain itu, saya mengenal penggunaan docker container untuk menjalankan PostgreSQL database secara terisolasi dan bagaimana memanfaatkan Java Faker untuk menghasilkan data palsu guna pengujian. Pengetahuan tentang DTO (Data Transfer Object) juga diperkuat melalui refactoring yang bertujuan untuk meningkatkan keamanan dan efisiensi transfer data antar-sistem.
+### PERTANYAAN
+
+1. Jelaskan seluruh configuration properties (application, datasource, jpa) yang terdapat di dalam file application.yml!
+
+Jawaban:
+File application.yml mengatur nama aplikasi, koneksi database, dan pengaturan JPA. Aplikasi diberi nama manpromanpro, lalu terhubung ke database PostgreSQL yang berjalan di localhost pada port 15001 dengan database bernama manpromanpro, menggunakan username postgres dan password secret99. Dalam pengaturan JPA, Hibernate diinstruksikan untuk menggunakan PostgreSQLDialect agar sesuai dengan sintaks SQL PostgreSQL, serta properti lob.non_contextual_creation: true digunakan untuk memastikan pembuatan Large Objects (LOB) berjalan dengan baik. Properti ddl-auto: create memastikan Hibernate membuat ulang skema database setiap kali aplikasi dijalankan, yang bermanfaat selama tahap pengembangan untuk memastikan skema selalu sinkron dengan entitas, meskipun pada tahap produksi biasanya diubah untuk mencegah penghapusan data.
+
+Referensi:
+https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html
+
+2. Pada tutorial ini, kita menggunakan docker container untuk membentuk database. Apa keuntungan menggunakan docker container dibandingkan tanpa menggunakannya?
+
+Jawaban:
+Pada tutorial ini, Docker container digunakan untuk membentuk database memiliki beberapa keuntungan, di antaranya adalah kemudahan dalam pengaturan dan isolasi lingkungan. Dengan Docker, kita bisa menjalankan database di lingkungan yang terisolasi tanpa mengganggu sistem utama, memastikan konsistensi lingkungan antara pengembangan, pengujian, dan produksi. Docker juga memudahkan proses setup karena semua dependensi dan konfigurasi dapat dikemas dalam container, sehingga mengurangi risiko kesalahan konfigurasi dan memungkinkan deploy database di berbagai sistem dengan cepat dan efisien. Selain itu, manajemen versi database menjadi lebih sederhana dengan kemampuan untuk menjalankan berbagai versi database dalam container yang berbeda.
+
+Referensi:
+https://dev.to/atharvasiddhabhatti/spring-boot-mysql-database-with-docker-20e2
+
+3. Jelaskan secara singkat apa itu dan kegunaan dari annotation dibawah ini
+(@Entity, @Table, @Column)
+
+Jawaban:
+Anotasi @Entity, @Table, dan @Column merupakan bagian dari JPA (Java Persistence API) yang digunakan untuk memetakan kelas Java ke tabel dalam database. Anotasi @Entity menandai sebuah kelas sebagai entitas yang mewakili tabel dalam database, di mana setiap instance dari entitas tersebut merupakan satu baris dalam tabel. Anotasi @Table digunakan untuk menentukan nama tabel yang akan dipetakan ke entitas; jika tidak didefinisikan, nama tabel akan sama dengan nama kelas entitas. Sementara itu, anotasi @Column digunakan untuk mendefinisikan properti atau kolom dalam tabel yang sesuai dengan atribut di kelas, memungkinkan kita untuk mengatur detail seperti nama kolom, panjang, apakah kolom nullable, unik, dan sebagainya. Dengan ketiga anotasi ini, kita bisa mengontrol bagaimana entitas Java berinteraksi dengan struktur dan skema database secara lebih detail dan fleksibel.
+
+Referensi:
+https://www.geeksforgeeks.org/spring-data-jpa-attributes-of-column-annotation-with-example/
+
+4. Pada model, kita dapat menentukan relasi antarmodel dengan menggunakan JPA Annotation. Sebutkan seluruh JPA Annotation yang dapat digunakan untuk mendefinisikan relasi antarmodel beserta perbedaannya!
+
+Jawaban:
+Dalam model pada tutorial, terdapat beberapa anotasi JPA yang digunakan untuk mendefinisikan relasi antar-entitas. Anotasi @OneToMany digunakan dalam kelas Developer untuk merepresentasikan relasi satu-ke-banyak, di mana satu developer dapat mengelola banyak proyek. Dalam hal ini, properti mappedBy menunjukkan bahwa relasi ini dimiliki oleh entitas Proyek, dan developer bertindak sebagai pemilik dari proyek-proyek tersebut. Relasi ini mencerminkan hubungan satu entitas induk dengan banyak entitas anak dalam skema database relasional.
+
+Anotasi @ManyToOne diterapkan pada kelas Proyek untuk menyatakan relasi banyak-ke-satu, di mana banyak proyek dapat dimiliki oleh satu developer. Relasi ini sering digunakan dalam konteks di mana setiap entitas proyek hanya dapat memiliki satu entitas developer yang mengelola, dan ini adalah kebalikan dari relasi satu-ke-banyak. Penggunaan anotasi ini mempermudah pengelolaan data di mana banyak entitas terkait dengan satu entitas utama.
+
+Anotasi @ManyToMany digunakan dalam kelas Pekerja dan Proyek untuk mendefinisikan relasi banyak-ke-banyak. Dalam relasi ini, banyak pekerja dapat bekerja pada banyak proyek, dan sebaliknya, banyak proyek dapat melibatkan banyak pekerja. Untuk mengimplementasikan relasi ini, diperlukan tabel perantara yang ditentukan menggunakan @JoinTable. Dalam kasus ini, tabel perantara pekerja_proyek digunakan untuk menyimpan pasangan pekerja dan proyek, memetakan relasi antara entitas Pekerja dan Proyek.
+
+Referensi:
+https://www.baeldung.com/jpa-one-to-one
+https://attacomsian.com/blog/spring-data-jpa-one-to-many-mapping 
+https://www.baeldung.com/jpa-many-to-many
+
+5. Jelaskan kegunaan annotation tersebut beserta seluruh parameternya!
+
+Jawaban:
+Anotasi JPA seperti @OneToMany, @ManyToOne, dan @ManyToMany digunakan untuk mendefinisikan relasi antar entitas dalam database. Anotasi @OneToMany merepresentasikan relasi satu-ke-banyak, di mana satu entitas induk dapat memiliki banyak entitas anak, dengan parameter seperti mappedBy untuk menunjukkan relasi dimiliki entitas lain, fetch untuk menentukan strategi pemuatan data (LAZY atau EAGER), serta cascade untuk mengatur perilaku operasi cascade. Anotasi @ManyToOne mendefinisikan relasi banyak-ke-satu, yang memungkinkan banyak entitas anak terkait dengan satu entitas induk, dengan parameter serupa seperti fetch, optional, dan cascade. Sementara itu, @ManyToMany digunakan untuk relasi banyak-ke-banyak, yang biasanya melibatkan tabel perantara melalui @JoinTable, dengan parameter name untuk nama tabel, joinColumns, dan inverseJoinColumns untuk mengatur kolom penghubung antar entitas. Setiap anotasi ini memungkinkan kontrol detail terhadap relasi data dan perilaku entitas dalam skema basis data relasional.
+
+Referensi:
+https://www.baeldung.com/jpa-one-to-one
+https://attacomsian.com/blog/spring-data-jpa-one-to-many-mapping 
+https://www.baeldung.com/jpa-many-to-many
+
+6. Jelaskan mengapa kita harus membentuk JPA Repository!
+
+Jawaban:
+Membentuk JPA Repository sangat penting karena menyediakan abstraksi CRUD (Create, Read, Update, Delete) dasar tanpa perlu menulis kode boilerplate, sehingga mempercepat dan memudahkan proses pengembangan aplikasi. JPA Repository juga mendukung metode query otomatis dengan hanya menamainya sesuai pola tertentu, sehingga Spring Data JPA dapat secara otomatis menghasilkan implementasi untuk query tersebut. Selain itu, JPA Repository memfasilitasi paging dan sorting untuk pengelolaan data dalam jumlah besar. Dengan integrasi yang baik dalam ekosistem Spring, repository ini mendukung fitur seperti transaksi, validasi, dan keamanan, memudahkan pengembang dalam mengelola aspek-aspek penting aplikasi. Pengembang juga dapat menambahkan implementasi kustom jika metode bawaan tidak mencukupi kebutuhan, serta memanfaatkan spesifikasi untuk query yang lebih kompleks dan dinamis. Terakhir, dukungan terhadap keamanan dan manajemen transaksi membuat JPA Repository menjadi alat yang efisien dan andal dalam mengelola operasi basis data.
+
+Referensi:
+https://docs.spring.io/spring-data/jpa/reference/repositories/custom-implementations.html
+
+7. Sebutkan beberapa alternatif dari Java Faker!
+
+Jawaban:
+Beberapa alternatif dari Java Faker yang dapat digunakan untuk menghasilkan data palsu dalam aplikasi Java meliputi berbagai library yang menawarkan fitur serupa. Datafaker adalah salah satu pilihan yang mirip dengan Java Faker, mendukung Java, Kotlin, dan Groovy untuk menghasilkan beragam data palsu. MockNeat merupakan library modern dengan API yang mudah digunakan dan mendukung banyak tipe data. Untuk pengujian unit, Instancio sangat bermanfaat karena dapat menghasilkan objek kompleks yang sepenuhnya terisi. Selain itu, meskipun Faker.js ditujukan untuk aplikasi JavaScript, library ini populer dan sering digunakan dalam proyek berbasis JavaScript. Kaitai Struct adalah opsi lain yang berguna untuk menghasilkan parser data biner dalam berbagai bahasa termasuk Java. Hypersistence Utils, meski dikenal sebagai utilitas untuk Spring dan Hibernate, juga menyediakan fitur untuk menghasilkan data palsu. jqwik memungkinkan pengujian berbasis properti di platform JUnit, sedangkan Awaitility cocok untuk pengujian asinkron di Java, membantu menghasilkan data pengujian sesuai dengan kondisi asinkron.
+
+Referensi:
+https://www.baeldung.com/java-faker
+
+### Apa yang belum saya pahami
+- Hal baru pada application.yml
