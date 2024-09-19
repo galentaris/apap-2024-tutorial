@@ -55,10 +55,11 @@ public class ProyekController {
     }
 
     @PostMapping("/proyek/add")
-    public String addProyek(@Valid @ModelAttribute AddProyekRequestDTO proyekDTO, BindingResult bindingResult, Model model) {
+    public String addProyek(@Valid @ModelAttribute("proyekDTO") AddProyekRequestDTO proyekDTO, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            model.addAttribute("errorMessage", "Input Tidak Boleh Kosong!");
-            return "error";
+            model.addAttribute("listDeveloper", developerService.getAllDeveloper());
+            model.addAttribute("statusLevel", StatusLevel.values());            
+            return "form-add-proyek";
         }
         
         var proyek = new Proyek();
@@ -121,9 +122,8 @@ public class ProyekController {
     }
 
     @PostMapping("/proyek/update")
-    public String updateProyek(@Valid @ModelAttribute UpdateProyekRequestDTO proyekDTO, BindingResult bindingResult, Model model) {
+    public String updateProyek(@Valid @ModelAttribute("proyekDTO") UpdateProyekRequestDTO proyekDTO, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            // Jika ada error validasi, kembalikan ke form dan tampilkan pesan error
             model.addAttribute("listDeveloper", developerService.getAllDeveloper());
             model.addAttribute("statusLevel", StatusLevel.values());
             return "form-update-proyek";  // Kembali ke form jika validasi gagal

@@ -24,6 +24,7 @@
                                 <p class="col-sm-1 fw-bold col-form-label" style="width: 2%">:</p>
                                 <div class="col-sm-9">
                                     <input class="form-control" type="text" id="nama-proyek" th:field="*{nama}"/>
+                                    <div th:if="${#fields.hasErrors('nama')}" th:errors="*{nama}" class="text-danger"></div>
                                 </div>
                             </div>
 
@@ -32,6 +33,7 @@
                                 <p class="col-sm-1 fw-bold col-form-label" style="width: 2%">:</p>
                                 <div class="col-sm-9">
                                     <textarea class="form-control" id="deskripsi" th:field="*{deskripsi}"></textarea>
+                                    <div th:if="${#fields.hasErrors('deskripsi')}" th:errors="*{deskripsi}" class="text-danger"></div>
                                 </div>
                             </div>
 
@@ -40,12 +42,14 @@
                                 <p class="col-sm-1 fw-bold col-form-label" style="width: 2%">:</p>
                                 <div class="col-sm-3">
                                     <input class="form-control" type="date" id="tanggal-mulai" th:field="*{tanggalMulai}"/>
+                                    <div th:if="${#fields.hasErrors('tanggalMulai')}" th:errors="*{tanggalMulai}" class="text-danger"></div>
                                 </div>
 
                                 <label for="tanggal-selesai" class="col-sm-2 fw-bold col-form-label">Tanggal Selesai</label>
                                 <p class="col-sm-1 fw-bold col-form-label" style="width: 2%">:</p>
                                 <div class="col-sm-3">
                                     <input class="form-control" type="date" id="tanggal-selesai" th:field="*{tanggalSelesai}"/>
+                                    <div th:if="${#fields.hasErrors('tanggalSelesai')}" th:errors="*{tanggalSelesai}" class="text-danger"></div>
                                 </div>
                             </div>
 
@@ -57,6 +61,7 @@
                                         <option value="" disabled selected>Status Proyek...</option>
                                         <option th:each="status : ${statusLevel}" th:value="${status}" th:text="${status}"></option>
                                     </select>
+                                    <div th:if="${#fields.hasErrors('status')}" th:errors="*{status}" class="text-danger"></div>
                                 </div>
 
                                 <label for="developer" class="col-sm-2 fw-bold col-form-label">Developer</label>
@@ -66,6 +71,7 @@
                                         <option value="" disabled selected>Daftar Developer...</option>
                                         <option th:each="developer: ${listDeveloper}" th:value="${developer.id}" th:text="${developer.nama}"></option>
                                     </select>
+                                    <div th:if="${#fields.hasErrors('developer')}" th:errors="*{developer}" class="text-danger"></div>
                                 </div>
                             </div>
 
