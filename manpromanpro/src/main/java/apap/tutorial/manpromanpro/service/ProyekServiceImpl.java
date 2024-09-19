@@ -2,6 +2,8 @@ package apap.tutorial.manpromanpro.service;
 
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Sort.Order;
 
 import apap.tutorial.manpromanpro.repository.ProyekDb;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +24,28 @@ public class ProyekServiceImpl implements ProyekService {
     @Override
     public List<Proyek> getAllProyek() {
         return proyekDb.findAll();
+    }
+
+    @Override
+    public List<Proyek> getAllProyekOrderedByNama() {
+        // Mengatur sorting berdasarkan nama proyek secara case-insensitive
+        Sort sort = Sort.by(Order.by("nama").ignoreCase());
+        return proyekDb.findAll(sort);
+    }
+
+    @Override
+    public List<Proyek> searchProyekByNamaAndStatus(String nama, String status) {
+        Sort sort = Sort.by(Sort.Order.by("nama").ignoreCase());
+
+        if (nama.isEmpty() && status.isEmpty()) {
+            return getAllProyekOrderedByNama();
+        } else if (!nama.isEmpty() && status.isEmpty()) {
+            return proyekDb.findByNamaContainingIgnoreCase(nama, sort);
+        } else if (nama.isEmpty() && !status.isEmpty()) {
+            return proyekDb.findByStatusContainingIgnoreCase(status, sort);
+        } else {
+            return proyekDb.findByNamaContainingIgnoreCaseAndStatusContainingIgnoreCase(nama, status, sort);
+        }
     }
 
     @Override

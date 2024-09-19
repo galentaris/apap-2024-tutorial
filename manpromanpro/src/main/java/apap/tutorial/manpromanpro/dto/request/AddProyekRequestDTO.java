@@ -1,6 +1,10 @@
 package apap.tutorial.manpromanpro.dto.request;
 
 import java.util.Date;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Size;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -13,15 +17,24 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class AddProyekRequestDTO {
+
+    @NotBlank(message = "Nama proyek tidak boleh kosong")
     private String nama;
+
+    @NotBlank(message = "Deskripsi proyek tidak boleh kosong")
     private String deskripsi;
 
+    @NotNull(message = "Tanggal mulai tidak boleh kosong")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date tanggalMulai;
 
+    @NotNull(message = "Tanggal selesai tidak boleh kosong")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date tanggalSelesai;
 
+    @NotBlank(message = "Status proyek tidak boleh kosong")
     private String status;
+
+    @NotNull(message = "Developer harus dipilih")
     private Developer developer;
 }

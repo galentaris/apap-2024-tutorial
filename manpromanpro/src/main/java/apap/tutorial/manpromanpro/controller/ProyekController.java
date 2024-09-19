@@ -6,16 +6,19 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import apap.tutorial.manpromanpro.dto.request.AddProyekRequestDTO;
 import apap.tutorial.manpromanpro.dto.request.UpdateProyekRequestDTO;
 import apap.tutorial.manpromanpro.model.Proyek;
 import apap.tutorial.manpromanpro.service.DeveloperService;
 import apap.tutorial.manpromanpro.service.ProyekService;
+import jakarta.validation.Valid;
 
 @Controller
 public class ProyekController {
@@ -52,7 +55,12 @@ public class ProyekController {
     }
 
     @PostMapping("/proyek/add")
-    public String addProyek(@ModelAttribute AddProyekRequestDTO proyekDTO, Model model) {
+    public String addProyek(@Valid @ModelAttribute AddProyekRequestDTO proyekDTO, BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("errorMessage", "Input Tidak Boleh Kosong!");
+            return "error";
+        }
+        
         var proyek = new Proyek();
         proyek.setNama(proyekDTO.getNama());
         proyek.setDeskripsi(proyekDTO.getDeskripsi());
@@ -70,10 +78,15 @@ public class ProyekController {
     }
 
     @GetMapping("/proyek/viewall")
-    public String listProyek(Model model) {
-        List<Proyek> listProyek = proyekService.getAllProyek();
+    public String listProyek(@RequestParam(value = "nama", required = false, defaultValue = "") String nama,
+                                @RequestParam(value = "status", required = false, defaultValue = "") String status,
+                                Model model) {
+                                    
+        List<Proyek> listProyek = proyekService.searchProyekByNamaAndStatus(nama, status);
 
         model.addAttribute("listProyek", listProyek);
+        model.addAttribute("nama", nama);      
+        model.addAttribute("status", status); 
 
         return "viewall-proyek";
     }
@@ -108,7 +121,14 @@ public class ProyekController {
     }
 
     @PostMapping("/proyek/update")
-    public String updateProyek(@ModelAttribute UpdateProyekRequestDTO proyekDTO, Model model) {
+    public String updateProyek(@Valid @ModelAttribute UpdateProyekRequestDTO proyekDTO, BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) {
+            // Jika ada error validasi, kembalikan ke form dan tampilkan pesan error
+            model.addAttribute("listDeveloper", developerService.getAllDeveloper());
+            model.addAttribute("statusLevel", StatusLevel.values());
+            return "form-update-proyek";  // Kembali ke form jika validasi gagal
+        }
+        
         var proyekFromDTO = new Proyek();
         proyekFromDTO.setId(proyekDTO.getId());
         proyekFromDTO.setNama(proyekDTO.getNama());

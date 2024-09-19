@@ -14,6 +14,27 @@
         <div class="text-center my-4">
             <h2>Daftar Proyek</h2>
         </div>
+
+        <!-- Search bar dan dropdown status -->
+        <form action="/proyek/viewall" method="get" class="d-flex justify-content-center gap-2 mb-4">
+            <!-- Input text untuk pencarian nama proyek -->
+            <input type="text" name="nama" th:value="${nama}" class="form-control" placeholder="Cari nama proyek.." 
+                   style="width: 300px; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+
+            <!-- Dropdown untuk filter status proyek -->
+            <select name="status" class="form-select" th:value="${status}" 
+                    style="padding: 10px; border-radius: 5px; border: 1px solid #ccc; width: 150px;">
+                <option value="">Semua Status</option>
+                <option value="STARTED">STARTED</option>
+                <option value="ONGOING">ONGOING</option>
+                <option value="FINISHED">FINISHED</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search"></i>
+            </button>
+        </form>
+
         <div th:each="proyek: ${listProyek}">
             <div class="row justify-content-center m-2">
                 <div class="card" style="width: 40rem;">
