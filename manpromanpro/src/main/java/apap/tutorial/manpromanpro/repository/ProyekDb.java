@@ -13,12 +13,12 @@ import apap.tutorial.manpromanpro.model.Proyek;
 
 @Repository
 public interface ProyekDb extends JpaRepository<Proyek, UUID> {
-    @Query("SELECT p FROM Proyek p")
-    List<Proyek> findAll(Sort sort);
-
     List<Proyek> findByNamaContainingIgnoreCaseAndStatusContainingIgnoreCase(String nama, String status, Sort sort);
 
     List<Proyek> findByNamaContainingIgnoreCase(String nama, Sort sort);
 
     List<Proyek> findByStatusContainingIgnoreCase(String status, Sort sort);
+
+    @Query("SELECT p FROM Proyek p WHERE deletedAt IS NULL")
+    List<Proyek> findAllNotDeleted(Sort sort);
 }

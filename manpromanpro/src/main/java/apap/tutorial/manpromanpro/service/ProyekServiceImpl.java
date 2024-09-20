@@ -1,5 +1,6 @@
 package apap.tutorial.manpromanpro.service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.data.domain.Sort;
@@ -30,7 +31,7 @@ public class ProyekServiceImpl implements ProyekService {
     public List<Proyek> getAllProyekOrderedByNama() {
         // Mengatur sorting berdasarkan nama proyek secara case-insensitive
         Sort sort = Sort.by(Order.by("nama").ignoreCase());
-        return proyekDb.findAll(sort);
+        return proyekDb.findAllNotDeleted(sort);
     }
 
     @Override
@@ -78,7 +79,9 @@ public class ProyekServiceImpl implements ProyekService {
 
     @Override
     public void deleteProyek(Proyek proyek) {
-        proyekDb.delete(proyek);
+        proyek.setDeletedAt(new Date()); 
+        proyekDb.save(proyek); 
+
     }
 
 }
