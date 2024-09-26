@@ -1,6 +1,7 @@
 package apap.tutorial.manpromanpro.controller;
 
 import java.util.List;
+import java.util.ArrayList;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,19 +16,24 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import apap.tutorial.manpromanpro.dto.request.AddProyekRequestDTO;
 import apap.tutorial.manpromanpro.dto.request.UpdateProyekRequestDTO;
+import apap.tutorial.manpromanpro.model.Pekerja;
 import apap.tutorial.manpromanpro.model.Proyek;
 import apap.tutorial.manpromanpro.service.DeveloperService;
+import apap.tutorial.manpromanpro.service.PekerjaService;
 import apap.tutorial.manpromanpro.service.ProyekService;
 import jakarta.validation.Valid;
 
 @Controller
 public class ProyekController {
-    
+
     @Autowired
     private ProyekService proyekService;
 
     @Autowired
     private DeveloperService developerService;
+
+    @Autowired
+    private PekerjaService pekerjaService;
 
     enum StatusLevel {
         STARTED,
@@ -44,24 +50,24 @@ public class ProyekController {
     public String addProyekForm(Model model) {
 
         var proyekDTO = new AddProyekRequestDTO();
-        var listDeveloper = developerService.getAllDeveloper();
 
         model.addAttribute("proyekDTO", proyekDTO);
         model.addAttribute("listDeveloper", developerService.getAllDeveloper());
         model.addAttribute("statusLevel", StatusLevel.values());
-        model.addAttribute("listDeveloper", listDeveloper);
+        model.addAttribute("listPekerjaExisting", pekerjaService.getAllPekerja());
 
         return "form-add-proyek";
     }
 
     @PostMapping("/proyek/add")
-    public String addProyek(@Valid @ModelAttribute("proyekDTO") AddProyekRequestDTO proyekDTO, BindingResult bindingResult, Model model) {
+    public String addProyek(@Valid @ModelAttribute("proyekDTO") AddProyekRequestDTO proyekDTO,
+            BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("listDeveloper", developerService.getAllDeveloper());
-            model.addAttribute("statusLevel", StatusLevel.values());            
+            model.addAttribute("statusLevel", StatusLevel.values());
             return "form-add-proyek";
         }
-        
+
         var proyek = new Proyek();
         proyek.setNama(proyekDTO.getNama());
         proyek.setDeskripsi(proyekDTO.getDeskripsi());
@@ -69,25 +75,57 @@ public class ProyekController {
         proyek.setTanggalSelesai(proyekDTO.getTanggalSelesai());
         proyek.setStatus(proyekDTO.getStatus());
         proyek.setDeveloper(proyekDTO.getDeveloper());
+        proyek.setListPekerja(proyekDTO.getListPekerja());
 
         proyekService.addProyek(proyek);
-        
+
         model.addAttribute("responseMessage",
                 String.format("Proyek %s dengan ID %s berhasil ditambahkan.", proyek.getNama(), proyek.getId()));
 
         return "response-proyek";
     }
 
+    @PostMapping(value = "/proyek/add", params = { "addRow" })
+    public String addRowDeveloperProyek(@ModelAttribute AddProyekRequestDTO addProyekRequestDTO, Model model) {
+
+        if (addProyekRequestDTO.getListPekerja() == null || addProyekRequestDTO.getListPekerja().isEmpty()) {
+            addProyekRequestDTO.setListPekerja(new ArrayList<>());
+        }
+
+        addProyekRequestDTO.getListPekerja().add(new Pekerja());
+
+        model.addAttribute("listPekerjaExisting", pekerjaService.getAllPekerja());
+        model.addAttribute("listDeveloper", developerService.getAllDeveloper());
+        model.addAttribute("proyekDTO", addProyekRequestDTO);
+        model.addAttribute("statusLevel", StatusLevel.values());
+
+        return "form-add-proyek";
+    }
+
+    @PostMapping(value = "/proyek/add", params = { "deleteRow" })
+    public String deleteRowDeveloperProyek(@ModelAttribute AddProyekRequestDTO addProyekRequestDTO,
+            @RequestParam("deleteRow") int row,
+            Model model) {
+        addProyekRequestDTO.getListPekerja().remove(row);
+
+        model.addAttribute("listPekerjaExisting", pekerjaService.getAllPekerja());
+        model.addAttribute("listDeveloper", developerService.getAllDeveloper());
+        model.addAttribute("proyekDTO", addProyekRequestDTO);
+        model.addAttribute("statusLevel", StatusLevel.values());
+
+        return "form-add-proyek";
+    }
+
     @GetMapping("/proyek/viewall")
     public String listProyek(@RequestParam(value = "nama", required = false, defaultValue = "") String nama,
-                                @RequestParam(value = "status", required = false, defaultValue = "") String status,
-                                Model model) {
-                                    
+            @RequestParam(value = "status", required = false, defaultValue = "") String status,
+            Model model) {
+
         List<Proyek> listProyek = proyekService.searchProyekByNamaAndStatus(nama, status);
 
         model.addAttribute("listProyek", listProyek);
-        model.addAttribute("nama", nama);      
-        model.addAttribute("status", status); 
+        model.addAttribute("nama", nama);
+        model.addAttribute("status", status);
 
         return "viewall-proyek";
     }
@@ -122,13 +160,14 @@ public class ProyekController {
     }
 
     @PostMapping("/proyek/update")
-    public String updateProyek(@Valid @ModelAttribute("proyekDTO") UpdateProyekRequestDTO proyekDTO, BindingResult bindingResult, Model model) {
+    public String updateProyek(@Valid @ModelAttribute("proyekDTO") UpdateProyekRequestDTO proyekDTO,
+            BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("listDeveloper", developerService.getAllDeveloper());
             model.addAttribute("statusLevel", StatusLevel.values());
-            return "form-update-proyek";  // Kembali ke form jika validasi gagal
+            return "form-update-proyek"; // Kembali ke form jika validasi gagal
         }
-        
+
         var proyekFromDTO = new Proyek();
         proyekFromDTO.setId(proyekDTO.getId());
         proyekFromDTO.setNama(proyekDTO.getNama());

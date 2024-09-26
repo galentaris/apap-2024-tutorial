@@ -9,6 +9,8 @@ import jakarta.validation.constraints.Size;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import apap.tutorial.manpromanpro.model.Developer;
+import apap.tutorial.manpromanpro.model.Pekerja;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -37,4 +39,8 @@ public class AddProyekRequestDTO {
 
     @NotNull(message = "Developer harus dipilih")
     private Developer developer;
+
+    @NotNull(message = "Pekerja proyek tidak boleh kosong")
+    private List<Pekerja> listPekerja;
+
 }
