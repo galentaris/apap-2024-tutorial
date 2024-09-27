@@ -248,50 +248,59 @@ https://www.baeldung.com/java-faker
 - Hal baru pada application.yml
 
 
-## Tutorial 3
+## Tutorial 4
 ### Apa yang telah saya pelajari hari ini
-
+Dari Tutorial 4, saya mendapatkan pemahaman tentang pentingnya lapisan presentasi dalam pengembangan aplikasi perusahaan, yang melibatkan penggunaan framework seperti Spring Boot dan Thymeleaf untuk membuat antarmuka pengguna yang dinamis dan interaktif. Saya juga belajar tentang penggunaan Spring Profiles, yang memungkinkan pengembang untuk mengatur konfigurasi berbeda untuk berbagai lingkungan seperti development dan production. Selain itu, file ini menjelaskan langkah-langkah teknis dalam menggunakan file statis, membuat form dinamis, dan mengelola error handling dengan Thymeleaf untuk meningkatkan pengalaman pengguna. Terakhir, tutorial ini menekankan pentingnya pengaturan lingkungan yang tepat, serta pengelolaan entitas many-to-many dalam aplikasi dengan pendekatan ORM JPA.
 
 ### PERTANYAAN
 
 1. Jelaskan apa yang terjadi ketika pengguna mengakses URL yang tidak valid? (Contoh: localhost:8080/abcde)
 
 Jawaban:
-
+Ketika pengguna mengakses URL yang tidak valid, seperti localhost:8080/abcde, server biasanya akan mengembalikan kode status HTTP 404 (Not Found) yang menunjukkan bahwa halaman atau resource yang diminta tidak ditemukan. Namun, dalam aplikasi modern seperti yang menggunakan Spring Boot, pengembang dapat mendefinisikan halaman kesalahan khusus seperti 404.html untuk memberikan pesan yang lebih ramah pengguna. Pengembang juga bisa menggunakan anotasi @ControllerAdvice untuk menangani berbagai jenis kesalahan dan memberikan pengalaman yang lebih baik kepada pengguna. Selain itu, mekanisme redirection atau fallback URL dapat digunakan untuk mengarahkan pengguna ke halaman yang relevan. Semua kesalahan ini juga biasanya dicatat dalam log untuk keperluan debugging, memberikan informasi lebih rinci seperti stack trace untuk membantu pengembang memperbaiki masalah. Jika ada kesalahan dalam format URL, framework seperti Spring Boot juga dapat memberikan respons kesalahan validasi yang lebih spesifik.
 
 Referensi:
+https://www.hostinger.co.id/tutorial/error-401-unauthorized
 
 2. Apa yang dimaksud dengan spring profiles dan apa kegunaannya?
 
 Jawaban:
+Spring Profiles adalah fitur penting dalam framework Spring yang memungkinkan kita mengelompokkan dan memisahkan konfigurasi aplikasi berdasarkan lingkungan seperti pengembangan (dev), pengujian (test), atau produksi (prod). Dengan Spring Profiles, kita dapat mengaktifkan konfigurasi khusus yang sesuai dengan lingkungan tertentu, sehingga mempermudah pengelolaan aplikasi di berbagai tahapan pengembangan tanpa perlu mengubah kode sumber secara langsung. Kegunaan utamanya adalah untuk memisahkan konfigurasi antara lingkungan yang berbeda, seperti database, security, atau service dependencies, yang hanya aktif di lingkungan tertentu. Misalnya, profil pengembangan dapat menggunakan database lokal, sedangkan profil produksi terhubung ke database cloud. Aktivasi profil ini dapat dilakukan melalui anotasi @Profile pada bean atau pengaturan di file application.properties, application.yml, maupun parameter konteks. Selain memberikan fleksibilitas dalam konfigurasi, Spring Profiles juga meningkatkan keamanan dan pemeliharaan aplikasi karena menghindari hardcoding konfigurasi sensitif yang dapat berubah di setiap lingkungan. Hal ini memungkinkan aplikasi berperilaku secara konsisten dan tepat di setiap lingkungan yang digunakan.
 
 Referensi:
+https://www.baeldung.com/spring-profiles
 
 3. Jelaskan cara kerja “th:include” dan juga “th:replace” dan apa hubungan antar keduanya?
 
 Jawaban:
+Dalam Thymeleaf, atribut th:include dan th:replace digunakan untuk menyertakan fragmen dari template lain ke dalam template yang sedang dirender, namun ada perbedaan cara kerjanya. th:include menyertakan konten dari fragmen yang ditentukan ke dalam elemen host tanpa menggantikan elemen host itu sendiri, sehingga elemen host tetap ada di output akhir dan hanya isi fragmen yang ditambahkan sebagai anak elemen host. Sebaliknya, th:replace menggantikan elemen host sepenuhnya dengan fragmen yang ditentukan, sehingga elemen host asli dihapus dari output dan digantikan oleh konten fragmen. Hubungan antara keduanya adalah bahwa keduanya digunakan untuk modularisasi dan reusable template, membantu pengembang dalam membuat komponen-komponen seperti header, footer, atau navigasi secara efisien. Namun, perbedaan utama terletak pada cara penyertaan konten; th:include hanya menambahkan konten ke elemen yang ada, sedangkan th:replace sepenuhnya menggantikan elemen host dengan fragmen yang baru.
 
 Referensi:
+https://www.thymeleaf.org/doc/articles/layouts.html
 
 4. Apakah ada format lain dalam menuliskan konfigurasi pada spring boot selain dalam format yml? Jika ada, sebutkan dan jelaskan perbedaannya!
 
 Jawaban:
+Selain menggunakan format YAML (application.yml), Spring Boot juga mendukung format lain untuk menuliskan konfigurasi, yaitu file properti (application.properties), variabel lingkungan (environment variables), dan argumen baris perintah (command-line arguments). File properti menggunakan format key-value yang sederhana dan mudah dipahami, namun kurang ideal untuk konfigurasi yang kompleks dan hierarkis karena tidak mendukung struktur yang dalam. Sebaliknya, YAML mendukung struktur data yang lebih kompleks, sehingga cocok untuk konfigurasi yang lebih rumit. Variabel lingkungan memungkinkan konfigurasi dilakukan melalui sistem operasi tanpa perlu mengubah file aplikasi, sehingga berguna di berbagai lingkungan seperti pengembangan, pengujian, dan produksi. Argumen baris perintah memberikan fleksibilitas tambahan dengan memungkinkan konfigurasi sementara langsung saat aplikasi dijalankan, cocok untuk pengujian cepat. Perbedaan utama di antara format-format ini terletak pada kesederhanaan, kemudahan penggunaan, dan kemampuannya menangani konfigurasi yang lebih kompleks serta fleksibilitas pengelolaannya di berbagai lingkungan.
 
 Referensi:
+https://www.baeldung.com/spring-boot-yaml-vs-properties
 
 5. Mengapa kita memerlukan dua environment yang berbeda (dev & prod), dan apa implikasinya jika tidak dibuat demikian?
 
 Jawaban:
+Memiliki dua environment yang berbeda, yaitu development (dev) dan production (prod), sangat penting untuk memastikan bahwa proses pengembangan dan pengujian aplikasi dilakukan secara terpisah dari lingkungan produksi yang digunakan oleh pengguna akhir. Di dev environment, pengembang dapat menulis, menguji, dan memodifikasi kode tanpa mengganggu kestabilan aplikasi yang sudah berjalan di prod. Hal ini juga memungkinkan pengembang menggunakan data uji atau dummy yang tidak sensitif, sehingga menghindari risiko kebocoran data yang ada di prod. Selain itu, memisahkan environment memastikan bahwa pengujian dilakukan di kondisi yang mendekati kenyataan, memberikan jaminan bahwa aplikasi akan berjalan baik ketika di-deploy ke prod. Jika tidak ada pemisahan environment, risiko keamanan meningkat, karena data sensitif dapat terekspos di dev, pengguna akhir bisa terkena gangguan, bug, atau downtime yang disebabkan oleh pengembangan langsung di prod, dan debugging menjadi lebih rumit karena setiap perubahan langsung mempengaruhi lingkungan produksi. Dengan demikian, pemisahan environment dev dan prod memastikan pengembangan yang lebih aman, stabil, dan memungkinkan pengujian yang memadai sebelum aplikasi benar-benar digunakan oleh pengguna.
 
 Referensi:
+https://webisoft.com/articles/dev-vs-prod/
 
 6. Apa saja error yang mungkin terjadi pada aplikasi yang sudah dibuat? Berikan penjelasan dan sebutkan minimal dua jenis error.
 
 Jawaban:
-
+Dalam pengembangan perangkat lunak, terdapat berbagai jenis error yang dapat terjadi pada aplikasi yang sudah dibuat, di antaranya adalah runtime error dan syntax error. Runtime error terjadi ketika aplikasi sedang dijalankan dan disebabkan oleh situasi tak terduga seperti pembagian dengan nol atau mengakses indeks array yang tidak valid, yang dapat menyebabkan program berhenti secara tiba-tiba. Untuk mengatasi runtime error, biasanya digunakan teknik penanganan exception dengan blok try-catch untuk mengantisipasi kondisi yang menyebabkan error. Sementara itu, syntax error terjadi ketika aturan sintaksis bahasa pemrograman dilanggar, seperti hilangnya tanda kurung atau penulisan struktur kode yang salah. Kesalahan ini biasanya terdeteksi oleh compiler atau interpreter saat proses kompilasi atau interpretasi berlangsung. IDE modern dengan fitur syntax highlighting dan auto-completion dapat membantu mendeteksi dan mencegah syntax error. Selain kedua error tersebut, ada juga logical error yang disebabkan oleh kesalahan dalam logika program yang menghasilkan output tidak sesuai, serta compilation error yang terjadi saat kode sumber gagal dikompilasi. Dengan memahami jenis-jenis error ini, pengembang dapat lebih mudah mengidentifikasi, mencegah, dan memperbaiki masalah yang muncul dalam aplikasi mereka.
 
 Referensi:
-
+https://www.dicoding.com/blog/8-tipe-bug-dan-error-serta-cara-mengatasi-dan-mencegahnya/
 
 ### Apa yang belum saya pahami
 - Penggunaan datatable pada nomor 5 di latihan
