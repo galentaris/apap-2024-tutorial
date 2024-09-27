@@ -1,7 +1,7 @@
 package apap.tutorial.manpromanpro.controller;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +42,8 @@ public class ProyekController {
     }
 
     @GetMapping("/")
-    private String home() {
+    private String home(Model model) {
+        model.addAttribute("currentPage", "home");
         return "home";
     }
 
@@ -51,6 +52,7 @@ public class ProyekController {
 
         var proyekDTO = new AddProyekRequestDTO();
 
+        model.addAttribute("currentPage", "proyek");
         model.addAttribute("proyekDTO", proyekDTO);
         model.addAttribute("listDeveloper", developerService.getAllDeveloper());
         model.addAttribute("statusLevel", StatusLevel.values());
@@ -79,6 +81,7 @@ public class ProyekController {
 
         proyekService.addProyek(proyek);
 
+        model.addAttribute("currentPage", "proyek");
         model.addAttribute("responseMessage",
                 String.format("Proyek %s dengan ID %s berhasil ditambahkan.", proyek.getNama(), proyek.getId()));
 
@@ -108,6 +111,7 @@ public class ProyekController {
             Model model) {
         addProyekRequestDTO.getListPekerja().remove(row);
 
+        model.addAttribute("currentPage", "proyek");
         model.addAttribute("listPekerjaExisting", pekerjaService.getAllPekerja());
         model.addAttribute("listDeveloper", developerService.getAllDeveloper());
         model.addAttribute("proyekDTO", addProyekRequestDTO);
@@ -123,6 +127,7 @@ public class ProyekController {
 
         List<Proyek> listProyek = proyekService.searchProyekByNamaAndStatus(nama, status);
 
+        model.addAttribute("currentPage", "proyek");
         model.addAttribute("listProyek", listProyek);
         model.addAttribute("nama", nama);
         model.addAttribute("status", status);
@@ -130,10 +135,22 @@ public class ProyekController {
         return "viewall-proyek";
     }
 
+    @GetMapping("/proyek/datatable")
+    public String proyekDatatable (String status, Model model) {
+
+        List<Proyek> listProyek = proyekService.getAllProyekOrderedByNama();
+
+        model.addAttribute("currentPage", "datatable");
+        model.addAttribute("listProyek", listProyek);
+
+        return "proyek-datatable";
+    }
+
     @GetMapping("/proyek/{id}")
     public String detailProyek(@PathVariable("id") UUID id, Model model) {
         var proyek = proyekService.getProyekById(id);
 
+        model.addAttribute("currentPage", "proyek");
         model.addAttribute("proyek", proyek);
 
         return "view-proyek";
@@ -151,10 +168,47 @@ public class ProyekController {
         proyekDTO.setTanggalSelesai(proyek.getTanggalSelesai());
         proyekDTO.setStatus(proyek.getStatus());
         proyekDTO.setDeveloper(proyek.getDeveloper());
+        proyekDTO.setListPekerja(proyek.getListPekerja()); // pastikan pekerja sudah ada
+
+        model.addAttribute("currentPage", "proyek");
+        model.addAttribute("proyekDTO", proyekDTO);
+        model.addAttribute("listDeveloper", developerService.getAllDeveloper());
+        model.addAttribute("statusLevel", StatusLevel.values());
+        model.addAttribute("listPekerjaExisting", pekerjaService.getAllPekerja()); // pekerja yang sudah ada
+
+        return "form-update-proyek";
+    }
+
+    @PostMapping(value = "/proyek/update", params = { "addRow" })
+    public String updateRowDeveloperProyek(
+            @ModelAttribute UpdateProyekRequestDTO proyekDTO,
+            Model model) {
+
+        if (proyekDTO.getListPekerja() == null) {
+            proyekDTO.setListPekerja(new ArrayList<>());
+        }
+
+        proyekDTO.getListPekerja().add(new Pekerja());
 
         model.addAttribute("proyekDTO", proyekDTO);
         model.addAttribute("listDeveloper", developerService.getAllDeveloper());
         model.addAttribute("statusLevel", StatusLevel.values());
+        model.addAttribute("listPekerjaExisting", pekerjaService.getAllPekerja());
+
+        return "form-update-proyek";
+    }
+
+    @PostMapping(value = "/proyek/update", params = { "deleteRow" })
+    public String deleteRowDeveloperProyek(
+            @ModelAttribute UpdateProyekRequestDTO proyekDTO,
+            @RequestParam("deleteRow") int row,
+            Model model) {
+        proyekDTO.getListPekerja().remove(row);
+
+        model.addAttribute("proyekDTO", proyekDTO);
+        model.addAttribute("listDeveloper", developerService.getAllDeveloper());
+        model.addAttribute("statusLevel", StatusLevel.values());
+        model.addAttribute("listPekerjaExisting", pekerjaService.getAllPekerja());
 
         return "form-update-proyek";
     }
@@ -176,9 +230,11 @@ public class ProyekController {
         proyekFromDTO.setTanggalSelesai(proyekDTO.getTanggalSelesai());
         proyekFromDTO.setStatus(proyekDTO.getStatus());
         proyekFromDTO.setDeveloper(proyekDTO.getDeveloper());
+        proyekFromDTO.setListPekerja(proyekDTO.getListPekerja());
 
         var proyek = proyekService.updateProyek(proyekFromDTO);
 
+        model.addAttribute("currentPage", "proyek");
         model.addAttribute("responseMessage",
                 String.format("Proyek %s dengan ID %s berhasil diupdate.", proyek.getNama(), proyek.getId()));
 
@@ -190,6 +246,7 @@ public class ProyekController {
         var proyek = proyekService.getProyekById(id);
         proyekService.deleteProyek(proyek);
 
+        model.addAttribute("currentPage", "proyek");
         model.addAttribute("responseMessage",
                 String.format("Proyek %s dengan ID %s berhasil dihapus.", proyek.getNama(), proyek.getId()));
 

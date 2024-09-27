@@ -2,6 +2,8 @@ package apap.tutorial.manpromanpro.service;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Date;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -22,7 +24,7 @@ public class PekerjaServiceImpl implements PekerjaService {
 
     @Override
     public List<Pekerja> getAllPekerja() {
-        return pekerjaDb.findAll(Sort.by(Sort.Order.asc("nama").ignoreCase()));
+        return pekerjaDb.findAllNotDeleted(Sort.by(Sort.Order.asc("nama").ignoreCase()));
     }
 
     @Override
@@ -37,7 +39,10 @@ public class PekerjaServiceImpl implements PekerjaService {
             }
         }
 
-        pekerjaDb.deleteAll(pekerjaToDelete);
+        for (Pekerja pekerja: pekerjaToDelete) {
+            pekerja.setDeletedAt(new Date()); 
+            pekerjaDb.save(pekerja); 
+        }
     }
 
 }

@@ -33,6 +33,7 @@ public class DeveloperController {
     public String formAddDeveloper(Model model) {
         var developerDTO = new AddDeveloperRequestDTO();
 
+        model.addAttribute("currentPage", "developer");
         model.addAttribute("developerDTO", developerDTO);
 
         return "form-add-developer";
@@ -48,6 +49,7 @@ public class DeveloperController {
 
         developerService.addDeveloper(developer);
 
+        model.addAttribute("currentPage", "developer");
         model.addAttribute("responseMessage",
                 String.format("Developer %s dengan ID %s berhasil ditambahkan.", developer.getNama(), developer.getId()));
         return "response-developer";
@@ -57,6 +59,7 @@ public class DeveloperController {
     public String listDeveloper(Model model) {
         var listDeveloper = developerService.getAllDeveloper();
 
+        model.addAttribute("currentPage", "developer");
         model.addAttribute("listDeveloper", listDeveloper);
         return "viewall-developer";
     }
@@ -65,6 +68,7 @@ public class DeveloperController {
     public String detailDeveloper(@PathVariable("id") Long id, Model model) {
         var developer = developerService.getDeveloperById(id);
 
+        model.addAttribute("currentPage", "developer");
         model.addAttribute("developer", developer);
         return "view-developer";
     }
@@ -80,6 +84,7 @@ public class DeveloperController {
         developerDTO.setTanggalBerdiri(developer.getTanggalBerdiri());
         developerDTO.setEmail(developer.getEmail());
 
+        model.addAttribute("currentPage", "developer");
         model.addAttribute("developerDTO", developerDTO);
         model.addAttribute("statusLevel", StatusLevel.values());
 
@@ -97,6 +102,7 @@ public class DeveloperController {
 
         var developer = developerService.updateDeveloper(developerFromDTO);
 
+        model.addAttribute("currentPage", "developer");
         model.addAttribute("responseMessage",
                 String.format("Developer ID %s berhasil diupdate.", developer.getId()));
 

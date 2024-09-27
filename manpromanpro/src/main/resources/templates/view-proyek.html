@@ -74,6 +74,27 @@
                         <p class="card-text col-sm-8" th:if="${proyek.updatedAt == null}">-</p>
                     </div>
 
+                    <div class="container mt-5">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Usia</th>
+                                    <th>Pekerjaan</th>
+                                    <th>Biografi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="pekerja : ${proyek.listPekerja}">
+                                    <td th:text="${pekerja.nama}">Nama Pekerja</td>
+                                    <td th:text="${pekerja.usia}">Usia Pekerja</td>
+                                    <td th:text="${pekerja.pekerjaan}">Pekerjaan Pekerja</td>
+                                    <td th:text="${pekerja.biografi}">Biografi Pekerja</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
                     <div class="text-center m-3">
                         <a type="button" class="btn btn-primary btn-md" href="/proyek/viewall">Kembali</a>
                     </div>

@@ -21,6 +21,7 @@ public class PekerjaController {
     public String formAddPekerja(Model model) {
         var pekerjaDTO = new AddPekerjaRequestDTO();
 
+        model.addAttribute("currentPage", "pekerja");
         model.addAttribute("pekerjaDTO", pekerjaDTO);
 
         return "form-add-pekerja";
@@ -35,7 +36,8 @@ public class PekerjaController {
         pekerja.setPekerjaan(pekerjaDTO.getPekerjaan());
 
         pekerjaService.addPekerja(pekerja);
-
+        
+        model.addAttribute("currentPage", "pekerja");
         model.addAttribute("responseMessage",
                 String.format("Pekerja %s dengan ID %s berhasil ditambahkan.", pekerja.getNama(), pekerja.getId()));
 
@@ -47,6 +49,7 @@ public class PekerjaController {
         var listPekerja = pekerjaService.getAllPekerja();
         var deleteDTO = new DeleteMultiplePekerjaDTO();
 
+        model.addAttribute("currentPage", "pekerja");
         model.addAttribute("listPekerja", listPekerja);
         model.addAttribute("deleteDTO", deleteDTO);
 
@@ -55,8 +58,9 @@ public class PekerjaController {
 
     @PostMapping("/pekerja/delete")
     public String deleteMultiplePekerja(
-            @ModelAttribute DeleteMultiplePekerjaDTO deleteMultiplePekerjaDTO) {
+            @ModelAttribute DeleteMultiplePekerjaDTO deleteMultiplePekerjaDTO, Model model) {
 
+        model.addAttribute("currentPage", "pekerja");
         pekerjaService.deleteListPekerja(deleteMultiplePekerjaDTO.getListPekerja());
 
         return "success-delete-pekerja";
