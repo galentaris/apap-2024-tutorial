@@ -1,6 +1,3 @@
-
-# HELLO WORLD 12
-
 # Tutorial APAP
 
 ## Authors
@@ -249,3 +246,52 @@ https://www.baeldung.com/java-faker
 
 ### Apa yang belum saya pahami
 - Hal baru pada application.yml
+
+
+## Tutorial 3
+### Apa yang telah saya pelajari hari ini
+
+
+### PERTANYAAN
+
+1. Jelaskan apa yang terjadi ketika pengguna mengakses URL yang tidak valid? (Contoh: localhost:8080/abcde)
+
+Jawaban:
+
+
+Referensi:
+
+2. Apa yang dimaksud dengan spring profiles dan apa kegunaannya?
+
+Jawaban:
+
+Referensi:
+
+3. Jelaskan cara kerja “th:include” dan juga “th:replace” dan apa hubungan antar keduanya?
+
+Jawaban:
+
+Referensi:
+
+4. Apakah ada format lain dalam menuliskan konfigurasi pada spring boot selain dalam format yml? Jika ada, sebutkan dan jelaskan perbedaannya!
+
+Jawaban:
+
+Referensi:
+
+5. Mengapa kita memerlukan dua environment yang berbeda (dev & prod), dan apa implikasinya jika tidak dibuat demikian?
+
+Jawaban:
+
+Referensi:
+
+6. Apa saja error yang mungkin terjadi pada aplikasi yang sudah dibuat? Berikan penjelasan dan sebutkan minimal dua jenis error.
+
+Jawaban:
+
+
+Referensi:
+
+
+### Apa yang belum saya pahami
+- Penggunaan datatable pada nomor 5 di latihan

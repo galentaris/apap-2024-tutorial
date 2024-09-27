@@ -14,5 +14,6 @@ public interface ProyekService {
     Proyek updateProyek(Proyek proyek);
     void deleteProyek(Proyek proyek);
     List<Proyek> searchProyekByNamaAndStatus(String nama, String status);
+    
 }
 

@@ -7,4 +7,5 @@ public interface PekerjaService {
     Pekerja addPekerja(Pekerja pekerja);
     List<Pekerja> getAllPekerja();
     void deleteListPekerja(List<Pekerja> listPekerja);
+    Pekerja getSpecificPekerja(Long id);
 }

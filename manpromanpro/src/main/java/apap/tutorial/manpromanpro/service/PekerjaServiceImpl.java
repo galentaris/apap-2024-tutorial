@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import apap.tutorial.manpromanpro.model.Pekerja;
+import apap.tutorial.manpromanpro.model.Proyek;
 import apap.tutorial.manpromanpro.repository.PekerjaDb;
 import jakarta.transaction.Transactional;
 
@@ -28,6 +29,11 @@ public class PekerjaServiceImpl implements PekerjaService {
     }
 
     @Override
+    public Pekerja getSpecificPekerja(Long id) {
+        return pekerjaDb.findById(id).orElse(null);
+    }
+
+    @Override
     public void deleteListPekerja(List<Pekerja> listPekerja) {
         var pekerjaToDelete = new ArrayList<Pekerja>();
 
@@ -40,9 +46,16 @@ public class PekerjaServiceImpl implements PekerjaService {
         }
 
         for (Pekerja pekerja: pekerjaToDelete) {
+            System.out.println("tes: " + pekerja.getListProyek().toString());
+            if (pekerja.getListProyek().size() != 0) {
+                continue;
+            }
             pekerja.setDeletedAt(new Date()); 
             pekerjaDb.save(pekerja); 
         }
     }
+
+
+    
 
 }

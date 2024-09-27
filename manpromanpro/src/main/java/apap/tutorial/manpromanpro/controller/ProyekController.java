@@ -77,7 +77,16 @@ public class ProyekController {
         proyek.setTanggalSelesai(proyekDTO.getTanggalSelesai());
         proyek.setStatus(proyekDTO.getStatus());
         proyek.setDeveloper(proyekDTO.getDeveloper());
-        proyek.setListPekerja(proyekDTO.getListPekerja());
+        
+        
+        List<Pekerja> tempList = new ArrayList<>();
+        for (Pekerja pkj1 : proyekDTO.getListPekerja()) {
+            var pkjril = pekerjaService.getSpecificPekerja(pkj1.getId());
+            tempList.add(pkjril);
+            
+            pkjril.getListProyek().add(proyek);
+        }
+        proyek.setListPekerja(tempList);
 
         proyekService.addProyek(proyek);
 
@@ -230,7 +239,15 @@ public class ProyekController {
         proyekFromDTO.setTanggalSelesai(proyekDTO.getTanggalSelesai());
         proyekFromDTO.setStatus(proyekDTO.getStatus());
         proyekFromDTO.setDeveloper(proyekDTO.getDeveloper());
-        proyekFromDTO.setListPekerja(proyekDTO.getListPekerja());
+
+        List<Pekerja> tempList = new ArrayList<>();
+        for (Pekerja pkj1 : proyekDTO.getListPekerja()) {
+            var pkjril = pekerjaService.getSpecificPekerja(pkj1.getId());
+            tempList.add(pkjril);
+            
+            pkjril.getListProyek().add(proyekFromDTO);
+        }
+        proyekFromDTO.setListPekerja(tempList);
 
         var proyek = proyekService.updateProyek(proyekFromDTO);
 
