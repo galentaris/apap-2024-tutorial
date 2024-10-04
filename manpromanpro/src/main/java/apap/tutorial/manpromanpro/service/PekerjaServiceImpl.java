@@ -1,0 +1,169 @@
+package apap.tutorial.manpromanpro.service;
+
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+
+import apap.tutorial.manpromanpro.model.Pekerja;
+import apap.tutorial.manpromanpro.model.Proyek;
+import apap.tutorial.manpromanpro.repository.PekerjaDb;
+import apap.tutorial.manpromanpro.restdto.request.AddPekerjaRequestRestDTO;
+import apap.tutorial.manpromanpro.restdto.request.UpdatePekerjaRequestRestDTO;
+import apap.tutorial.manpromanpro.restdto.response.BaseResponseDTO;
+import apap.tutorial.manpromanpro.restdto.response.PekerjaResponseDTO;
+import jakarta.transaction.Transactional;
+
+@Service
+public class PekerjaServiceImpl implements PekerjaService {
+
+    @Autowired
+    PekerjaDb pekerjaDb;
+    
+    @Autowired
+    ProyekService proyekService;
+
+    private final WebClient webClient;
+
+    @Override
+    public Pekerja addPekerja(Pekerja pekerja) {
+        return pekerjaDb.save(pekerja);
+    }
+
+    @Override
+    public List<Pekerja> getAllPekerja() {
+        return pekerjaDb.findAllNotDeleted(Sort.by(Sort.Order.asc("nama").ignoreCase()));
+    }
+
+    @Override
+    public Pekerja getSpecificPekerja(Long id) {
+        return pekerjaDb.findById(id).orElse(null);
+    }
+
+    @Override
+    public void deleteListPekerja(List<Pekerja> listPekerja) {
+        var pekerjaToDelete = new ArrayList<Pekerja>();
+
+        if (listPekerja != null) {
+            for (Pekerja pekerja : listPekerja) {
+                if (pekerja.getListProyek() == null || pekerja.getListProyek().isEmpty()) {
+                    pekerjaToDelete.add(pekerja);
+                }
+            }
+        }
+
+        pekerjaDb.deleteAll(pekerjaToDelete);
+    }
+
+    public PekerjaServiceImpl(WebClient.Builder webClientBuilder) {
+        this.webClient = webClientBuilder
+                .baseUrl("http://localhost:8080/api")
+                .build();
+    }
+
+    @Override
+    public List<PekerjaResponseDTO> getAllPekerjaFromRest() throws Exception {
+        var response = webClient
+                .get()
+                .uri("/pekerja/viewall")
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<BaseResponseDTO<List<PekerjaResponseDTO>>>() {
+                })
+                .block();
+
+        if (response == null) {
+            throw new Exception("Failed consume API getAllPekerja");
+        }
+
+        if (response.getStatus() != 200) {
+            throw new Exception(response.getMessage());
+        }
+
+        return response.getData();
+    }
+
+    public Pekerja getPekerjaById(Long idPekerja) {
+        for (Pekerja pekerja: getAllPekerja()) {
+            if (pekerja.getId().equals(idPekerja)) {
+                return pekerja;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public PekerjaResponseDTO getPekerjaByIdFromRest(Long idPekerja) throws Exception {
+        var response = webClient
+                .get()
+                .uri("/pekerja?id=" + idPekerja)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<BaseResponseDTO<PekerjaResponseDTO>>() {
+                })
+                .block();
+
+        if (response == null) {
+            throw new Exception("Failed consume API getPekerjaById");
+        }
+
+        if (response.getStatus() != 200) {
+            throw new Exception(response.getMessage());
+        }
+
+        return response.getData();
+    }
+
+    @Override
+    public PekerjaResponseDTO addPekerjaFromRest(AddPekerjaRequestRestDTO pekerjaDTO) throws Exception {
+        var response = webClient
+                .post()
+                .uri("/pekerja/add")
+                .bodyValue(pekerjaDTO)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<BaseResponseDTO<PekerjaResponseDTO>>() {
+                })
+                .block();
+        
+
+        if (response == null) {
+            throw new Exception("Failed consume API addPekerja");
+        }
+
+        if (response.getStatus() != 201) {
+            throw new Exception(response.getMessage());
+        }
+
+        return response.getData();
+    }
+
+    @Override
+    public PekerjaResponseDTO updatePekerjaFromRest(UpdatePekerjaRequestRestDTO pekerjaDTO) throws Exception {
+        var response = webClient
+                .put()
+                .uri("/pekerja/update")
+                .bodyValue(pekerjaDTO)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<BaseResponseDTO<PekerjaResponseDTO>>() {
+                })
+                .block();
+        
+        System.out.println("Response from API: " + response);
+        if (response == null) {
+            throw new Exception("Failed consume API updatePekerja");
+        }
+
+        if (response.getStatus() != 200) {
+            throw new Exception(response.getMessage());
+        }
+
+        return response.getData();
+    }
+
+}
