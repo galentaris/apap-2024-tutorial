@@ -4,6 +4,7 @@ import java.util.Date;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -34,12 +35,13 @@ public class AddProyekRequestRestDTO {
     private Date tanggalSelesai;
 
     @NotBlank(message = "Status proyek tidak boleh kosong")
+    @Pattern(regexp = "ONGOING|STARTED|FINISHED", message = "Status harus antara ONGOING, STARTED, atau FINISHED")
     private String status;
 
     @NotNull(message = "Developer harus dipilih")
-    private Developer developer;
+    private Long developer;
 
     @NotNull(message = "Pekerja proyek tidak boleh kosong")
-    private List<Pekerja> listPekerja;
+    private List<Long> listPekerja;
 
 }

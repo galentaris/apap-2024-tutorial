@@ -14,7 +14,7 @@
         <div class="text-center my-4">
             <h2>Daftar Pekerja</h2>
         </div>
-        <form th:action="@{/pekerja/delete}" th:object="${deleteDTO}" method="POST">
+        <form id="deleteForm">
             <table id="table-pekerja" class="table table-striped">
                 <div class="alert alert-warning" role="alert">
                     Catatan: Pekerja yang tidak dapat terpilih sudah memiliki relasi dengan suatu proyek
@@ -51,8 +51,8 @@
                         </td>
                         <td>
                             <div class="text-center">
-                                <input type="checkbox" class="form-check-input" id="flexCheckDefault"
-                                    th:field="*{listPekerja}" th:value="${pekerja.id}"
+                                <input type="checkbox" class="form-check-input" name="listPekerja"
+                                    th:value="${pekerja.id}"
                                     th:disabled="${pekerja.getListProyek() != null and pekerja.getListProyek().size() > 0}">
                             </div>
                         </td>
@@ -60,7 +60,7 @@
                 </tbody>
             </table>
             <div class="text-center m-3">
-                <button type="submit" class="row btn btn-danger">Delete Selected</button>
+                <button type="button" id="deleteSelectedBtn" class="row btn btn-danger">Delete Selected</button>
                 <div>
                     <a type="button" class="btn btn-primary m-2" href="/pekerja/rest/add">Tambah Pekerja</a>
                     <a type="button" class="btn btn-md btn-primary" href="/">Home</a>
@@ -74,8 +74,43 @@
             $('#table-pekerja').DataTable({
                 "lengthMenu": [10, 20, 30],
             });
+
+            // Handle delete selected button click
+            $('#deleteSelectedBtn').click(function (event) {
+                event.preventDefault(); // Prevent the form from submitting normally
+
+                // Get selected IDs from checked checkboxes
+                var selectedIds = [];
+                $('input[name="listPekerja"]:checked').each(function () {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('No pekerja selected for deletion.');
+                    return;
+                }
+
+                // Perform AJAX request to delete the selected workers
+                $.ajax({
+                    url: '/api/pekerja/delete',
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    data: JSON.stringify(selectedIds),
+                    success: function (response) {
+                        // Show success message in a pop-up
+                        alert(response.message);
+
+                        // Optionally, reload the page or remove deleted rows from the table
+                        location.reload();
+                    },
+                    error: function (xhr, status, error) {
+                        // Show error message in a pop-up
+                        alert(xhr.responseJSON.message || 'An error occurred');
+                    }
+                });
+            });
         });
-    </script>    
+    </script>
 </body>
 
 </html>

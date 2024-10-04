@@ -7,6 +7,9 @@ import apap.tutorial.manpromanpro.restdto.response.PekerjaResponseDTO;
 import apap.tutorial.manpromanpro.restdto.response.ProyekResponseDTO;
 import apap.tutorial.manpromanpro.service.PekerjaService;
 import apap.tutorial.manpromanpro.service.ProyekService;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.ConstraintViolationException;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -74,6 +77,26 @@ public class PekerjaRestServiceImpl implements PekerjaRestService {
 
         var newPekerja = pekerjaDb.save(pekerja);
         return pekerjaToPekerjaResponseDTO(newPekerja);
+    }
+
+    @Override
+    public void bulkDeletePekerja(List<Long> listIdPekerja) throws EntityNotFoundException, ConstraintViolationException {
+        // Remove duplicates from the list
+        List<Long> uniqueIds = listIdPekerja.stream().distinct().collect(Collectors.toList());
+
+        for (Long idPekerja : uniqueIds) {
+            Pekerja pekerja = pekerjaDb.findById(idPekerja).orElseThrow(
+                () -> new EntityNotFoundException(String.format("Pekerja dengan ID %d tidak ditemukan", idPekerja))
+            );
+
+            // Check if the worker has projects
+            if (pekerja.getListProyek() != null && !pekerja.getListProyek().isEmpty()) {
+                throw new ConstraintViolationException(String.format("Pekerja dengan ID %d masih memiliki proyek", idPekerja), null);
+            }
+
+            // Proceed with deletion (logical delete)
+            pekerjaDb.delete(pekerja);
+        }
     }
 
     @Override

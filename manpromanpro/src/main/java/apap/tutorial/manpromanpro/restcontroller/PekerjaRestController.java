@@ -18,11 +18,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import apap.tutorial.manpromanpro.restservice.PekerjaRestService;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Valid;
+import java.util.stream.Collectors;
 
 import java.util.Date;
 import java.util.List;
-
 
 @RestController
 @RequestMapping("/api/pekerja")
@@ -59,13 +61,50 @@ public class PekerjaRestController {
         baseResponseDTO.setData(pekerja);
         baseResponseDTO.setMessage(String.format("Pekerja dengan ID %s berhasil ditemukan", pekerja.getId()));
         baseResponseDTO.setTimestamp(new Date());
-        
+
         return new ResponseEntity<>(baseResponseDTO, HttpStatus.OK);
+    }
+
+    @DeleteMapping("/delete")
+    public ResponseEntity<?> deletePekerja(@RequestBody List<Long> listIdPekerja) {
+        var baseResponseDTO = new BaseResponseDTO<String>();
+
+        try {
+            // Remove duplicate IDs
+            List<Long> uniqueIds = listIdPekerja.stream().distinct().collect(Collectors.toList());
+
+            // Delete pekerja
+            pekerjaRestService.bulkDeletePekerja(uniqueIds);
+
+            baseResponseDTO.setStatus(HttpStatus.OK.value());
+            baseResponseDTO.setMessage("List Pekerja berhasil dihapus");
+            baseResponseDTO.setTimestamp(new Date());
+
+            return new ResponseEntity<>(baseResponseDTO, HttpStatus.OK);
+        } catch (EntityNotFoundException e) {
+            baseResponseDTO.setStatus(HttpStatus.NOT_FOUND.value());
+            baseResponseDTO.setMessage(e.getMessage());
+            baseResponseDTO.setTimestamp(new Date());
+
+            return new ResponseEntity<>(baseResponseDTO, HttpStatus.NOT_FOUND);
+        } catch (ConstraintViolationException e) {
+            baseResponseDTO.setStatus(HttpStatus.BAD_REQUEST.value());
+            baseResponseDTO.setMessage(e.getMessage());
+            baseResponseDTO.setTimestamp(new Date());
+
+            return new ResponseEntity<>(baseResponseDTO, HttpStatus.BAD_REQUEST);
+        } catch (Exception e) {
+            baseResponseDTO.setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
+            baseResponseDTO.setMessage("An error occurred during deletion.");
+            baseResponseDTO.setTimestamp(new Date());
+
+            return new ResponseEntity<>(baseResponseDTO, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @PostMapping("/add")
     public ResponseEntity<?> addPekerja(@Valid @RequestBody AddPekerjaRequestRestDTO pekerjaDTO,
-                                           BindingResult bindingResult) {
+            BindingResult bindingResult) {
         var baseResponseDTO = new BaseResponseDTO<PekerjaResponseDTO>();
 
         if (bindingResult.hasFieldErrors()) {
@@ -99,7 +138,7 @@ public class PekerjaRestController {
 
     @PutMapping("/update")
     public ResponseEntity<?> updatePekerja(@Valid @RequestBody UpdatePekerjaRequestRestDTO pekerjaDTO,
-                                           BindingResult bindingResult) {
+            BindingResult bindingResult) {
         var baseResponseDTO = new BaseResponseDTO<PekerjaResponseDTO>();
 
         if (bindingResult.hasFieldErrors()) {
@@ -131,11 +170,4 @@ public class PekerjaRestController {
         return new ResponseEntity<>(baseResponseDTO, HttpStatus.OK);
     }
 
-    @DeleteMapping("/delete")
-    public ResponseEntity<?> deletePekerja(@RequestBody List<Long> listIdPekerja) {
-        var baseResponseDTO = new BaseResponseDTO<PekerjaResponseDTO>();
-        
-
-        return new ResponseEntity<>(baseResponseDTO, HttpStatus.OK);
-    }
 }
