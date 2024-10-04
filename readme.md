@@ -304,3 +304,67 @@ https://www.dicoding.com/blog/8-tipe-bug-dan-error-serta-cara-mengatasi-dan-menc
 
 ### Apa yang belum saya pahami
 - Penggunaan datatable pada nomor 5 di latihan
+
+# Tutorial 5
+### Apa yang telah saya pelajari hari ini
+Dari Tutorial 5, saya telah mempelajari konsep dasar pengembangan RESTful API menggunakan Spring Boot, termasuk bagaimana melakukan operasi CRUD melalui berbagai HTTP methods seperti GET, POST, PUT, dan DELETE. Saya juga memahami pentingnya penggunaan WebClient untuk melakukan request secara non-blocking serta peran DTO (Data Transfer Object) dalam mengelola respons API. Selain itu, saya belajar bagaimana menggunakan anotasi seperti @ControllerAdvice dan @RestControllerAdvice untuk menangani error secara global, serta memanfaatkan library Jackson untuk serialisasi dan deserialisasi objek Java menjadi JSON.
+
+### PERTANYAAN
+1. Sebelumnya kita sudah mengetahui pada saat mengirimkan sebuah HTTP Response perlu memasukkan kode status yang berperan memberikan informasi dari response yang akan diterima. Untuk kode status sendiri dikelompokkan menjadi 5 jenis yaitu kode status dengan awalan 1xx, 2xx, 3xx, 4xx, dan 5xx. Coba jelaskan arti dari masing-masing kode status (selain 2xx) dan kapan kita harus menggunakan kode status tersebut!.
+
+Jawaban:
+Dalam protokol HTTP, status kode digunakan untuk memberikan informasi mengenai hasil dari sebuah permintaan yang dilakukan oleh klien kepada server. Kode status ini terbagi dalam lima kategori utama, yakni 1xx (Informational Responses), 2xx (Success Responses), 3xx (Redirection Messages), 4xx (Client Error Responses), dan 5xx (Server Error Responses). Pertama, kode status 1xx atau Informational Responses digunakan untuk memberikan indikasi bahwa permintaan klien telah diterima dan sedang diproses, tetapi belum selesai. Contoh dari kode ini adalah 100 Continue, yang berarti server telah menerima bagian awal dari permintaan dan klien dapat melanjutkan pengiriman sisa permintaan. Selanjutnya, 101 Switching Protocols digunakan ketika server setuju untuk mengubah protokol yang diminta oleh klien, seperti dari HTTP ke WebSocket.
+
+Kemudian, kode status 3xx atau Redirection Messages menunjukkan bahwa klien harus melakukan tindakan lebih lanjut, biasanya mengarahkan ulang ke sumber daya yang berbeda. Kode 301 Moved Permanently misalnya, digunakan ketika sumber daya yang diminta telah dipindahkan secara permanen ke URL baru, sedangkan 302 Found digunakan untuk pengalihan sementara. Ada juga 304 Not Modified, yang menandakan bahwa sumber daya tidak mengalami perubahan sejak permintaan terakhir, sehingga memungkinkan penggunaan cache yang lebih efisien.
+
+Kategori 4xx atau Client Error Responses muncul ketika terjadi kesalahan di pihak klien, seperti kesalahan dalam sintaks permintaan atau autentikasi yang gagal. Contohnya, kode 400 Bad Request digunakan ketika server tidak bisa memahami permintaan karena sintaks yang salah, sementara 401 Unauthorized mengindikasikan bahwa klien belum terautentikasi dengan benar. Jika klien tidak memiliki izin untuk mengakses sumber daya, server akan mengirimkan kode 403 Forbidden. Kode yang paling umum ditemui adalah 404 Not Found, yang berarti sumber daya yang diminta tidak ditemukan di server.
+
+Terakhir, kode status 5xx atau Server Error Responses menandakan bahwa server mengalami kesalahan internal yang menyebabkan kegagalan dalam memproses permintaan. Kode 500 Internal Server Error adalah kesalahan umum yang menunjukkan adanya masalah tak terduga di server. Kode 502 Bad Gateway digunakan ketika server bertindak sebagai perantara dan menerima respons yang tidak valid dari server upstream. Sementara itu, 503 Service Unavailable mengindikasikan bahwa server sedang tidak dapat menangani permintaan karena sibuk atau dalam pemeliharaan sementara. Melalui pemahaman tentang berbagai kategori dan arti kode status ini, pengembang dapat lebih mudah mengidentifikasi masalah dan memberikan respons yang tepat untuk permintaan klien.
+
+Referensi:
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
+
+2. Jelaskan fungsi dari anotasi @JsonInclude, @JsonFormat, dan @JsonIgnore!.
+
+Jawaban:
+Anotasi @JsonInclude digunakan untuk menentukan kondisi kapan properti dari objek Java harus disertakan dalam serialisasi JSON. Sebagai contoh, kita bisa menggunakan @JsonInclude(JsonInclude.Include.NON_NULL) untuk menginstruksikan bahwa properti dengan nilai null tidak perlu disertakan dalam hasil JSON. Ini sangat berguna ketika kita ingin membuat output JSON lebih ringkas dengan hanya menyertakan properti yang memiliki nilai. Misalnya, dalam kelas User yang memiliki properti name dan email, anotasi ini akan memastikan bahwa email hanya disertakan dalam JSON jika nilainya tidak null.
+
+Anotasi @JsonFormat digunakan untuk memformat representasi properti tertentu dalam JSON, khususnya untuk tipe data yang memerlukan format khusus seperti Date atau Number. Misalnya, kita bisa menggunakan @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy") pada properti Date untuk menentukan format tanggal dalam output JSON. Ini sangat berguna untuk memastikan bahwa nilai-nilai properti di-serialize dalam format yang sesuai dengan kebutuhan aplikasi, seperti pengaturan zona waktu atau format numerik yang spesifik.
+
+Terakhir, anotasi @JsonIgnore digunakan untuk mengabaikan properti tertentu ketika melakukan serialisasi dan deserialisasi JSON. Artinya, properti yang diberi anotasi @JsonIgnore tidak akan muncul dalam output JSON dan juga akan diabaikan saat parsing dari JSON ke objek Java. Misalnya, jika kita tidak ingin menyertakan informasi sensitif seperti password dalam JSON ketika mengekspose data pengguna, kita dapat menambahkan anotasi ini pada properti password. Hal ini membantu menjaga privasi dan keamanan dalam aplikasi.
+
+Referensi:
+https://www.baeldung.com/java-jsonignore-vs-transient
+
+3. Berikan dua contoh tipe requestBody dan dua contoh tipe responseBody yang dapat digunakan pada RESTful API selain tipe application/json! Serta jelaskan juga kapan sebaiknya menggunakan tipe tersebut!.
+
+Jawaban:
+Dalam RESTful API, selain application/json, ada beberapa tipe konten yang dapat digunakan untuk requestBody. Salah satunya adalah application/xml, yang sering digunakan saat berinteraksi dengan sistem legacy atau layanan web enterprise yang membutuhkan struktur data yang lebih kompleks dan terstruktur. Contoh lainnya adalah application/x-www-form-urlencoded, yang biasanya digunakan dalam pengiriman form HTML di web, di mana data dikirim dalam pasangan key-value yang di-encode dalam URL.
+
+Untuk responseBody, dua tipe yang umum digunakan adalah text/plain, yang cocok untuk mengirimkan respons berupa teks sederhana seperti pesan kesalahan atau informasi singkat, serta application/octet-stream, yang digunakan untuk mengirimkan data biner seperti file atau dokumen yang diunduh oleh klien. Pemilihan tipe konten ini tergantung pada kebutuhan aplikasi, seperti pengiriman data terstruktur atau unduhan file biner.
+
+Referensi:
+https://www.baeldung.com/spring-request-response-body
+
+4. Jelaskan fungsi dari anotasi @ControllerAdvice dan @RestControllerAdvice!.
+
+Jawaban:
+@ControllerAdvice adalah anotasi dalam Spring yang digunakan untuk menangani pengecualian (exception) secara global di seluruh aplikasi Spring MVC. Dengan menggunakan anotasi ini, kita bisa memisahkan logika penanganan error dari controller individual, sehingga membuat kode menjadi lebih bersih dan terorganisir. Misalnya, kita bisa mendefinisikan metode khusus untuk menangani pengecualian umum seperti ResourceNotFoundException atau pengecualian lainnya, dan metode tersebut akan berlaku untuk semua controller di aplikasi. Fungsinya adalah untuk menyediakan mekanisme penanganan error yang konsisten tanpa perlu menduplikasi logika pada tiap controller.
+
+@RestControllerAdvice adalah varian dari @ControllerAdvice yang khusus digunakan dalam aplikasi RESTful berbasis Spring. Anotasi ini menggabungkan fungsionalitas @ControllerAdvice dengan @ResponseBody, yang berarti setiap metode penanganan error akan menghasilkan respons dalam format JSON. Ini sangat bermanfaat dalam aplikasi yang menggunakan API, di mana respons JSON digunakan secara luas. Dengan @RestControllerAdvice, kita bisa memastikan bahwa semua pengecualian yang terjadi di aplikasi RESTful akan ditangani dan dikembalikan dalam format JSON yang konsisten dan mudah diinterpretasi oleh klien.
+
+Referensi:
+https://codersee.com/controlleradvice-vs-restcontrolleradvice/
+
+5. Jelaskan fungsi dari object class webClient! Apakah ada alternatif lain yang dapat kita gunakan selain object class webClient
+
+Jawaban:
+WebClient adalah kelas dalam Spring yang digunakan untuk melakukan permintaan HTTP secara non-blocking. Ini berarti WebClient memungkinkan aplikasi untuk mengirim permintaan HTTP dan menerima respons tanpa harus menunggu hingga respons diterima sebelum melanjutkan tugas lain. Hal ini membuat WebClient sangat efisien dalam aplikasi yang membutuhkan skalabilitas tinggi, seperti aplikasi reaktif yang perlu menangani banyak permintaan HTTP secara paralel. Selain mendukung berbagai operasi HTTP (GET, POST, PUT, DELETE), WebClient juga memungkinkan pengiriman dan penerimaan data dalam format JSON, XML, atau biner. Fungsinya sangat penting dalam arsitektur aplikasi modern yang membutuhkan komunikasi antar layanan atau pengambilan data dari API eksternal dengan latensi minimal.
+
+Selain WebClient, terdapat beberapa alternatif lain yang dapat digunakan untuk membuat permintaan HTTP. RestTemplate, misalnya, adalah solusi yang lebih sederhana untuk operasi HTTP blocking. RestTemplate lebih cocok untuk aplikasi yang tidak memerlukan pemrosesan reaktif atau non-blocking, tetapi masih sering digunakan dalam proyek-proyek yang lebih tradisional. Alternatif lainnya adalah Apache HttpClient, yang menyediakan kontrol lebih besar atas konfigurasi dan memungkinkan operasi HTTP blocking maupun non-blocking. HttpClient populer digunakan ketika diperlukan fleksibilitas tinggi, seperti mengelola header atau mengelola sesi secara lebih rinci. Meskipun RestTemplate dianggap lebih mudah dipahami, WebClient kini menjadi pilihan utama dalam aplikasi reaktif berkat kemampuannya yang lebih modern dan efisien.
+
+Referensi:
+https://www.dicoding.com/blog/8-tipe-bug-dan-error-serta-cara-mengatasi-dan-mencegahnya/
+
+### Apa yang belum saya pahami
+- Masih belum biasa dan bingung terkait penggunaan restcontroller, restservice karena terlalu banyak folder sehingga proses development terhambat
