@@ -3,14 +3,19 @@ package apap.tutorial.manpromanpro.restdto.request;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.Data;
+import lombok.Getter;
+
 import java.util.List;
 import java.util.UUID;
 
+@Setter
+@Getter
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class AddPekerjaRequestDTO {
+public class AddPekerjaRequestRestDTO {
     @NotEmpty(message = "Nama pekerja tidak boleh kosong")
     @Size(max = 50, message = "Nama pekerja maksimal 50 karakter")
     private String nama;

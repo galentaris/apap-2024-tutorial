@@ -8,7 +8,7 @@ import lombok.Data;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class UpdatePekerjaRequestDTO extends AddPekerjaRequestDTO {
+public class UpdatePekerjaRequestRestDTO extends AddPekerjaRequestRestDTO {
     @NotNull(message = "ID pekerja tidak boleh kosong")
     private Long id;
 }
