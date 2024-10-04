@@ -7,17 +7,13 @@ import java.util.UUID;
 import apap.tutorial.manpromanpro.model.Proyek;
 
 public interface ProyekService {
-    // Method untuk menambahkan proyek
-    void createProyek(Proyek proyek);
-
-    void updateProyek(Proyek proyek, String nama, Date tanggalMulai, Date tanggalSelesai, String status, String developer);
-
-    void deleteProyek(Proyek proyek);
-
-    // Method untuk mendapatkan semua proyek yang telah tersimpan
+    Proyek addProyek(Proyek proyek);
     List<Proyek> getAllProyek();
-
-    // Method untuk mendapatkan proyek berdasarkan id
-    Proyek getProyekById(UUID id);
+    List<Proyek> getAllProyekOrderedByNama();
+    Proyek getProyekById(UUID idProyek);
+    Proyek updateProyek(Proyek proyek);
+    void deleteProyek(Proyek proyek);
+    List<Proyek> searchProyekByNamaAndStatus(String nama, String status);
     
 }
+

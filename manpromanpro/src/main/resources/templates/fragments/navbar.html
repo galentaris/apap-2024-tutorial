@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <nav th:fragment="navbar" class="navbar navbar-expand-lg bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold text-primary">ManproManpro</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item" th:if="${currentPage == 'home'}">
+                    <a class="nav-link" th:href="@{/}" style="background-color: aqua; border-radius: 4px;">Beranda</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage != 'home'}">
+                    <a class="nav-link" th:href="@{/}">Beranda</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage == 'pekerja'}">
+                    <a class="nav-link" th:href="@{/pekerja/rest/viewall}" style="background-color: aqua; border-radius: 4px;">Pekerja</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage != 'pekerja'}">
+                    <a class="nav-link" th:href="@{/pekerja/rest/viewall}">Pekerja</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage == 'developer'}">
+                    <a class="nav-link" th:href="@{/developer/viewall}" style="background-color: aqua; border-radius: 4px;">Developer</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage != 'developer'}">
+                    <a class="nav-link" th:href="@{/developer/viewall}">Developer</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage == 'proyek'}">
+                    <a class="nav-link" th:href="@{/proyek/viewall}" style="background-color: aqua; border-radius: 4px;">Proyek</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage != 'proyek'}">
+                    <a class="nav-link" th:href="@{/proyek/viewall}">Proyek</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage == 'datatable'}">
+                    <a class="nav-link" th:href="@{/proyek/datatable}" style="background-color: aqua; border-radius: 4px;">Datatable</a>
+                </li>
+                <li class="nav-item" th:if="${currentPage != 'datatable'}">
+                    <a class="nav-link" th:href="@{/proyek/datatable}">Datatable</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    </nav>
+</body>
+
+<style>
+    .active-nav {
+        color: greenyellow; 
+    }
+</style>
+
+</html>
