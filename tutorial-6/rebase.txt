@@ -1,3 +1,6 @@
 this is text from branch rebase-1
 
 0123456789
+this is text from branch rebase-2
+
+abcdefghij
