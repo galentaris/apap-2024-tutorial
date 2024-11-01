@@ -21,4 +21,7 @@ public interface ProyekDb extends JpaRepository<Proyek, UUID> {
 
     @Query("SELECT p FROM Proyek p WHERE deletedAt IS NULL")
     List<Proyek> findAllNotDeleted(Sort sort);
+
+    List<Proyek> findByNamaContainingIgnoreCase(String nama);
+
 }
