@@ -305,7 +305,7 @@ https://www.dicoding.com/blog/8-tipe-bug-dan-error-serta-cara-mengatasi-dan-menc
 ### Apa yang belum saya pahami
 - Penggunaan datatable pada nomor 5 di latihan
 
-# Tutorial 5
+## Tutorial 5
 ### Apa yang telah saya pelajari hari ini
 Dari Tutorial 5, saya telah mempelajari konsep dasar pengembangan RESTful API menggunakan Spring Boot, termasuk bagaimana melakukan operasi CRUD melalui berbagai HTTP methods seperti GET, POST, PUT, dan DELETE. Saya juga memahami pentingnya penggunaan WebClient untuk melakukan request secara non-blocking serta peran DTO (Data Transfer Object) dalam mengelola respons API. Selain itu, saya belajar bagaimana menggunakan anotasi seperti @ControllerAdvice dan @RestControllerAdvice untuk menangani error secara global, serta memanfaatkan library Jackson untuk serialisasi dan deserialisasi objek Java menjadi JSON.
 
@@ -368,3 +368,151 @@ https://www.dicoding.com/blog/8-tipe-bug-dan-error-serta-cara-mengatasi-dan-menc
 
 ### Apa yang belum saya pahami
 - Masih belum biasa dan bingung terkait penggunaan restcontroller, restservice karena terlalu banyak folder sehingga proses development terhambat
+
+## Tutorial 6
+### Apa yang telah saya pelajari hari ini
+Pada tutorial ini, saya mempelajari konsep dasar mengenai penggunaan JMeter dan JConsole dalam konteks pengujian performa aplikasi. JMeter memungkinkan saya untuk melakukan simulasi beban pada server dengan mengatur jumlah thread, ramp-up period, dan jenis permintaan yang akan diuji. Dalam tutorial ini, saya diajarkan cara membuat beberapa request HTTP seperti Add Proyek, Get Proyek, Update Proyek, dan Search Proyek by Nama, serta bagaimana mengonfigurasinya agar dapat memenuhi kebutuhan pengujian. Selain itu, penggunaan JSON Extractor dan Assertions juga diajarkan untuk memastikan data yang dihasilkan sesuai dengan ekspektasi yang diinginkan. Melalui JMeter, saya bisa menganalisis hasil pengujian seperti waktu respons, throughput, dan distribusi beban melalui Summary Report, View Result Tree, Graph Result, dan Assertion Result.
+
+Selain itu, saya juga mempelajari penggunaan JConsole untuk memantau kinerja aplikasi secara langsung, terutama dalam hal penggunaan memori, jumlah thread, kelas yang dimuat, dan penggunaan CPU. Dalam tutorial ini, saya belajar bagaimana mengamati perubahan yang terjadi pada grafik JConsole saat pengujian performa berlangsung. Dengan memahami data yang ditampilkan, saya dapat memperoleh informasi penting mengenai batas-batas kapasitas sistem dan potensi bottleneck yang mungkin muncul ketika aplikasi berada di bawah beban tinggi. Kesimpulannya, dengan memanfaatkan JMeter untuk load testing dan JConsole untuk performance monitoring, saya mendapatkan pemahaman yang lebih mendalam tentang pentingnya pengujian performa untuk memastikan aplikasi dapat berfungsi dengan baik di lingkungan produksi.
+
+### PERTANYAAN
+
+1. Perhatikan apa yang terjadi pada file index.html pada branch feat/tutorial-6-advancedgit-1. Apa yang terjadi setelah git cherry-pick dilakukan? Apakah kita bisa melakukan cherrypick tanpa harus melakukan commit?
+
+Jawaban:
+File index.html mengalami perubahan sesuai pada commit "tut6: add head to html". Setelah perintah git cherry-pick dilakukan pada branch feat/tutorial-6-advancedgit-1, commit tertentu dari branch tut6-for-cherrypick berhasil diterapkan pada branch yang sedang aktif tanpa harus mengambil seluruh riwayat commit dari branch lain. Git cherry-pick memungkinkan kita untuk mengambil commit tertentu dari branch lain dan memasukkannya ke dalam branch yang sedang kita kerjakan. Proses ini bisa dilakukan tanpa harus melakukan commit kembali, karena commit yang dipilih sudah diterapkan secara langsung di branch aktif.
+
+2. Apa yang menjadi penyebab dari CONFLICT tersebut?
+
+Jawaban:
+Karena pada commit "tut6: add body at feat/tutorial-6-advancedgit-1" berbeda isi kontennya dengan commit "tut6: add body at tut6-for-merge". Git tidak bisa secara otomatis menentukan perubahan mana yang harus dipertahankan sehingga kita harus melakukan resolve conflict secara manual.
+
+3. Jelaskan perbedaan dari "rebase –continue", "rebase –skip", dan "rebase –abort"!
+
+Jawaban:
+- git rebase --continue digunakan untuk melanjutkan proses rebase setelah kita menyelesaikan konflik pada commit yang sedang di-rebase.
+- git rebase --skip digunakan untuk melewati commit tertentu dalam proses rebase apabila commit tersebut tidak ingin kita sertakan.
+- git rebase --abort digunakan untuk membatalkan seluruh proses rebase dan mengembalikan branch ke kondisi sebelum rebase dimulai.
+
+4. Apa perbedaan Git Merge dengan Git Rebase? Buatlah/carilah ilustrasi yang dapat menggambarkan perbedaanya! Anda bisa menggunakan commit history (git log –oneline) Anda setelah melakukan rebase.
+
+Jawaban:
+git log --oneline:
+```
+55c0e4d (HEAD -> rebase-2) tut6: add 2.txt file
+06eaac0 tut6: solve rebase.txt conflict
+dfbe569 (rebase-1) tut6: add 1.txt file
+8d8cd6f tut6: add rebase file on rebase-1
+16f00f2 (feat/tutorial-6-advancedgit-1) Merge branch 'tut6-for-merge' into feat/tutorial-6-advancedgit-1
+a4a617f (tut6-for-merge) tut6: add body at tut6-for-merge
+f4e7742 tut6: add body at feat/tutorial-6-advancedgit-1
+f9a6c2a tut6: add footer to html
+863bd75 tut6: add head to html
+```
+
+Pada hasil git log --oneline di atas, commit 16f00f2, terdapat proses merge antara branch tut6-for-merge dengan branch feat/tutorial-6-advancedgit-1. Ketika menggunakan Git Merge, Git akan menciptakan commit baru yang disebut commit merge. Commit ini menggabungkan perubahan dari kedua branch yang terlibat, yaitu branch asal (feat/tutorial-6-advancedgit-1) dan branch yang akan digabungkan (tut6-for-merge). Dengan metode merge, riwayat commit akan terlihat bercabang, di mana kedua branch tetap mempertahankan history commit masing-masing. Hal ini membuat riwayat commit tampak bercabang, menyerupai pohon dengan percabangan.
+
+Di sisi lain, commit 55c0e4d dan 06eaac0 menunjukkan hasil dari Git Rebase. Dalam proses rebase, commit dari branch rebase-2 (commit terakhir tut6: add 2.txt file) ditempatkan ulang di atas commit terakhir dari branch rebase-1 (dfbe569 tut6: add 1.txt file). Rebase menyusun ulang riwayat commit sehingga semua commit dari branch rebase-2 ditempatkan di atas branch rebase-1, menciptakan riwayat yang linier dan teratur. Berbeda dengan merge, rebase tidak menciptakan commit gabungan, melainkan memindahkan seluruh commit branch yang di-rebase di atas commit branch target, seolah-olah branch tersebut dimulai dari commit terakhir di branch target. Hasil akhirnya, riwayat commit terlihat lebih rapi dan linier tanpa adanya percabangan, tetapi mengubah urutan asli dari commit tersebut.
+
+Dengan kata lain, Git Merge mempertahankan struktur bercabang, memungkinkan kita melihat setiap cabang dengan jelas, sedangkan Git Rebase menghasilkan riwayat yang linier dan rapi, namun menghilangkan cabang yang terlihat pada log.
+
+5. Mengapa hal pada langkah no 4 bisa terjadi? Mengapa git stash menjadi solusinya?
+
+Jawaban:
+Karena ada perubahan yang belum di-commit. git stash menjadi solusi karena perintah ini memungkinkan kita untuk menyimpan perubahan yang belum di-commit ke dalam stash sehingga perubahan tersebut dapat dimuat kembali nanti tanpa perlu melakukan commit. Dengan demikian, kita bisa berpindah branch tanpa kehilangan perubahan yang sudah dilakukan.
+
+6. Sebutkan dan jelaskan tiga tipe dari Git Reset!
+
+Jawaban:
+--soft
+Mengembalikan commit terakhir tanpa mengubah staged atau working directory. Ini mengembalikan commit ke staging area, memungkinkan kita untuk melakukan commit ulang.
+--mixed
+Mengembalikan commit terakhir dan menghapus perubahan dari staging area, tetapi tetap meninggalkan perubahan pada working directory.
+--hard
+Mengembalikan commit terakhir dan menghapus semua perubahan di staged dan working directory, mengembalikan file ke kondisi commit yang di-reset.
+
+7. Apa itu git revert? Apa perbedaannya dengan git reset?
+
+Jawaban:
+git revert adalah perintah yang digunakan untuk membuat commit baru yang membatalkan perubahan yang dilakukan oleh commit tertentu sebelumnya, tetapi tanpa mengubah riwayat commit yang sudah ada. Berbeda dengan git reset, yang menghapus commit dari riwayat, git revert mempertahankan riwayat commit dan menambahkan commit baru yang berfungsi sebagai pembatalan perubahan.
+
+8. Buatlah grafik yang menggambarkan alur commit pada bagian Git Flow and Branching ini serta jelaskan! Grafik dapat berupa tulis tangan maupun menggunakan software.
+
+Jawaban:
+![alt text](manpromanpro/src/main/resources/static/image/git-flow-tut6.png)
+
+Grafik git-flow di atas menunjukkan alur pengembangan proyek menggunakan beberapa branch, yaitu main (atau master), development, feature-a, dan feature-b. Awalnya, branch development dibuat dari main sebagai tempat utama pengembangan. Di development, dilakukan commit pertama yaitu tut6: add base.html yang menambahkan file base.html. Selanjutnya, dua branch fitur, yaitu feature-a dan feature-b, dibuat untuk mengembangkan fitur secara terpisah tanpa mengganggu branch utama.
+
+Pada feature-a, dilakukan perubahan pertama berupa feat-a: edit base.html. Setelah selesai, feature-a digabungkan (merge) kembali ke development. Sementara itu, di branch feature-b, dilakukan perubahan yang juga mengedit base.html dengan commit feat-b: edit base.html. Ketika feature-b akan digabungkan ke development, terjadi konflik karena base.html telah diubah di feature-a dan digabungkan terlebih dahulu ke development. Konflik ini kemudian diselesaikan dan dicatat dengan commit feat: solved conflict base.html. Setelah semua perubahan dan penyelesaian konflik di branch development selesai, branch development akhirnya digabungkan kembali ke main sehingga semua perubahan dari feature-a dan feature-b kini terdapat pada main. Alur ini menunjukkan bagaimana branching dan merging dalam git digunakan untuk mengelola fitur dan konflik dalam pengembangan proyek secara kolaboratif.
+
+9. Apa kegunaan dari langkah di atas?
+
+Jawaban:
+Langkah-langkah yang melibatkan pembuatan Test Plan, penamaan Thread Group, dan penambahan HTTP Header Manager dengan tipe konten “application/json” bertujuan untuk membangun struktur dasar pengujian pada JMeter. Thread Group menentukan jumlah pengguna virtual yang akan mensimulasikan permintaan ke server, sedangkan HTTP Header Manager berfungsi menambahkan header pada setiap permintaan agar server mengenali format data yang dikirim. Dalam hal ini, pengaturan "application/json" memastikan bahwa server tahu untuk mengharapkan data dalam format JSON, yang penting untuk menghindari kesalahan interpretasi data selama pengujian.
+
+10. Apa itu JSON Extractor? Sebutkan semua kegunaannya di Test Plan ini!
+HINT: Lanjut ke langkah-langkah berikutnya untuk mengetahui jawabannya.
+
+Jawaban:
+JSON Extractor adalah komponen di JMeter yang digunakan untuk mengekstrak nilai tertentu dari respons JSON yang dikembalikan oleh server. Pada Test Plan ini, JSON Extractor digunakan untuk mengambil nilai idProyek dari respons API setelah menambah proyek baru. Hal ini penting karena idProyek yang diekstrak akan digunakan dalam request API berikutnya, seperti Get Proyek dan Update Proyek, untuk mendapatkan instance proyek yang dituju. Dengan demikian, JSON Extractor memungkinkan alur pengujian yang dinamis, di mana nilai yang diekstrak dari respons sebelumnya dapat digunakan dalam permintaan berikutnya.
+
+11. Apa itu Assertions dalam JMeter? Sebutkan contoh 3 Assertions dan kegunaannya!
+
+Jawaban:
+Assertions dalam JMeter adalah komponen yang digunakan untuk memverifikasi apakah respons dari server sesuai dengan harapan atau tidak. Contoh Assertion adalah yang pertama, Response Assertion ang berfungsi untuk memeriksa apakah respons mengandung teks atau nilai tertentu. Ini berguna untuk memastikan bahwa respons mengandung data yang diharapkan. Kedua, Duration Assertion yang berfungsi untuk memeriksa apakah waktu respons berada di bawah batas waktu tertentu, sehingga bisa digunakan untuk mengukur kinerja respons. Ketiga, Size Assertion yang berfungsi untuk memastikan ukuran respons berada dalam rentang tertentu, yang berguna untuk memastikan bahwa respons tidak terlalu besar atau kecil. Pada kasus Test Plan ini, Assertions digunakan untuk memverifikasi elemen-elemen penting dalam respons JSON, seperti id dan nama proyek, untuk memastikan bahwa proyek yang di-update memiliki nilai yang sesuai.
+
+12. Apa itu Number of Threads dan Ramp-up Period? Apa hubungan antar keduanya?
+
+Jawaban:
+Number of Threads dan Ramp-up Period adalah pengaturan dalam Thread Group di JMeter yang menentukan cara pengguna virtual mengirimkan permintaan ke server. Number of Threads menunjukkan jumlah pengguna virtual atau permintaan yang ingin disimulasikan, sedangkan Ramp-up Period adalah waktu yang dibutuhkan untuk mengaktifkan semua pengguna tersebut. Hubungan antara keduanya adalah bahwa Ramp-up Period menentukan kecepatan pengguna diaktifkan. Misalnya, jika ada 100 Threads dan Ramp-up Period adalah 10 detik, maka JMeter akan mengaktifkan 10 pengguna per detik. Ini berguna untuk menghindari lonjakan permintaan secara tiba-tiba yang dapat membebani server di awal pengujian.
+
+13. Gunakan angka 1000 untuk Number of Threads dan 100 untuk Ramp-up period. Jalankan Test Plan dengan konfigurasi tersebut. Kemudian, perhatikan Summary Report, View Result Tree, Graph Result, dan Assertion Result. Buatlah penjelasan minimal 2 paragraf untuk menjelaskan temuan menarik kalian terhadap hasil-hasil tersebut. Sertakan screenshot dari keempat result tersebut. Sertakan juga info mengenai prosesor, RAM, dan penggunaan hardisk HDD atau SSD dari perangkat Anda. (Jika perangkat Anda tidak kuat dengan angka konfigurasi tersebut, silakan turunkan angkanya).
+
+Jawaban:
+- View Result Tree:
+![alt text](manpromanpro/src/main/resources/static/image/view-result-tree.png)
+
+- Summary Report
+![alt text](manpromanpro/src/main/resources/static/image/summary-report.png)
+
+- Assertion Results
+![alt text](manpromanpro/src/main/resources/static/image/assertion-results.png)
+
+- Graph Results
+![alt text](manpromanpro/src/main/resources/static/image/graph-results.png)
+
+Dari hasil screenshot, terdapat beberapa temuan menarik yang dapat dilihat melalui Summary Report, View Results Tree, Graph Results, dan Assertion Results. Pada Summary Report, terlihat informasi terkait rata-rata waktu respons, minimum, maksimum, dan standar deviasi dari setiap permintaan. Dari data ini, kita dapat melihat perbedaan waktu yang signifikan antara permintaan dengan beban ringan dan berat, yang menunjukkan seberapa cepat atau lambat sistem merespons ketika jumlah permintaan meningkat. Informasi ini sangat penting dalam mengevaluasi performa keseluruhan sistem, terutama saat menghadapi beban besar. Selain itu, melalui kolom Error %, kita dapat melihat persentase kegagalan dari setiap permintaan, yang memberi gambaran mengenai kestabilan sistem di bawah beban tertentu.
+
+Sementara itu, Graph Results memberikan tampilan visual dari waktu respons, throughput, dan deviasi selama pengujian. Dari grafik ini, kita bisa melihat bagaimana kinerja sistem berubah seiring dengan waktu atau peningkatan jumlah thread yang aktif. Grafik tersebut menunjukkan pola stabil atau lonjakan yang mengindikasikan kemungkinan bottleneck dalam sistem. View Results Tree membantu untuk melihat lebih detail setiap respons yang diterima, baik sukses maupun gagal, dan dapat digunakan untuk debugging jika terjadi kesalahan pada permintaan. Terakhir, Assertion Results memberikan informasi tentang validasi respons, yang memastikan bahwa data yang diterima sesuai dengan yang diharapkan. Hasil assertion ini membantu memastikan integritas data dan menghindari anomali yang mungkin terjadi akibat masalah performa sistem. Secara keseluruhan, kombinasi hasil dari laporan ini sangat membantu dalam menganalisis performa sistem dan mengidentifikasi area yang perlu ditingkatkan.
+
+- CPU
+![alt text](manpromanpro/src/main/resources/static/image/cpu.png)
+
+- RAM
+![alt text](manpromanpro/src/main/resources/static/image/memory.png)
+
+- HDD
+![alt text](manpromanpro/src/main/resources/static/image/hdd.png)
+
+- SSD
+![alt text](manpromanpro/src/main/resources/static/image/ssd.png)
+
+14. Sembari menjalankan Test Plan, perhatikan pergerakan grafik pada JConsole. Buatlah penjelasan minimal 2 paragraf untuk menjelaskan temuan menarik kalian terhadap hasil-hasil tersebut. Sertakan screenshot dari grafik-grafik tersebut.
+
+Jawaban:
+![alt text](manpromanpro/src/main/resources/static/image/grafik-jconsole.png)
+
+Dari hasil screenshot JConsole yang aku lakukan, terdapat beberapa temuan menarik terkait penggunaan memori, thread, dan CPU saat aplikasi berjalan. Pada grafik Heap Memory Usage, terlihat adanya peningkatan tajam pada penggunaan memori saat aplikasi menerima beban uji yang berat. Hal ini menunjukkan bahwa sistem memerlukan alokasi memori yang lebih besar untuk menangani permintaan yang tinggi. Peningkatan signifikan dalam penggunaan memori ini dapat mengindikasikan adanya potensi risiko memory leak atau ketidakmampuan sistem untuk mengelola memori secara efisien jika dibiarkan terus meningkat tanpa kendali.
+
+Selain itu, grafik Threads menunjukkan peningkatan live thread yang cukup signifikan pada beberapa waktu selama pengujian. Hal ini menunjukkan bahwa aplikasi sedang menangani banyak permintaan secara bersamaan, yang merupakan ciri khas dari uji performa dengan beban tinggi. Namun, jumlah thread yang tinggi ini juga dapat membebani sistem, terutama jika tidak dikelola dengan baik, dan bisa menyebabkan thread contention atau bahkan crash jika melebihi kapasitas. Grafik CPU Usage memperlihatkan fluktuasi dalam penggunaan CPU, yang menunjukkan bahwa beban pengujian mempengaruhi penggunaan prosesor, meskipun secara keseluruhan masih dalam batas yang terkendali. Hasil ini menunjukkan pentingnya optimisasi performa dan manajemen sumber daya dalam menghadapi beban tinggi untuk menjaga stabilitas aplikasi.
+
+15. Apa itu Load Testing? Buatlah kesimpulan dari pengerjaan tutorial JMeter & JConsole ini.
+
+Jawaban:
+Load Testing adalah metode pengujian performa aplikasi yang dilakukan untuk mengukur bagaimana aplikasi atau sistem menangani jumlah beban atau lalu lintas pengguna yang tinggi. Melalui pengujian ini, kita dapat menentukan batas kemampuan sistem serta menilai stabilitas dan keandalannya dalam menangani permintaan yang bertambah besar. Hal ini penting untuk memastikan bahwa sistem mampu melayani permintaan pengguna dengan lancar tanpa adanya gangguan atau penurunan kinerja yang signifikan saat beban penggunaan meningkat.
+
+Kesimpulan dari pengerjaan tutorial JMeter dan JConsole adalah bahwa kedua alat ini memberikan wawasan yang mendalam mengenai performa sistem dalam kondisi beban tertentu. Dengan JMeter, kita dapat membuat dan menjalankan skenario Load Testing untuk mensimulasikan berbagai beban pengguna secara otomatis, serta mendapatkan hasil kinerja dari berbagai metrik seperti throughput, waktu respons, dan tingkat kesalahan. JConsole, di sisi lain, berfungsi untuk memantau kinerja sistem saat pengujian berlangsung, memberikan informasi mengenai penggunaan CPU, memori, dan thread. Melalui kedua alat ini, kita dapat mendeteksi titik lemah dari sistem serta mengidentifikasi area yang memerlukan optimalisasi untuk meningkatkan performa keseluruhan.
+
+
+### Apa yang belum saya pahami
+- Saya masih bingung apa itu grafik loaded yang ada pada JConsole (grafik di ujung kiri bawah).
