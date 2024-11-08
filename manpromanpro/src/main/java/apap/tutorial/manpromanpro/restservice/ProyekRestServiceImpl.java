@@ -28,8 +28,8 @@ import apap.tutorial.manpromanpro.service.ProyekService;
 
 @Service
 @Transactional
-public class ProyekRestServiceImpl implements ProyekRestService{
-    
+public class ProyekRestServiceImpl implements ProyekRestService {
+
     @Autowired
     DeveloperService developerService;
 
@@ -38,7 +38,7 @@ public class ProyekRestServiceImpl implements ProyekRestService{
 
     @Autowired
     PekerjaService pekerjaService;
-    
+
     @Autowired
     ProyekService proyekService;
 
@@ -120,7 +120,7 @@ public class ProyekRestServiceImpl implements ProyekRestService{
         proyek.setTanggalSelesai(proyekDTO.getTanggalSelesai());
         proyek.setStatus(proyekDTO.getStatus());
 
-        for (Developer dev: developerService.getAllDeveloper()) {
+        for (Developer dev : developerService.getAllDeveloper()) {
             if (dev.getId() == proyekDTO.getDeveloper()) {
                 proyek.setDeveloper(dev);
             }
@@ -130,11 +130,11 @@ public class ProyekRestServiceImpl implements ProyekRestService{
         for (Long pkj1 : proyekDTO.getListPekerja()) {
             var pkjril = pekerjaService.getSpecificPekerja(pkj1);
             tempList.add(pkjril);
-            
+
             pkjril.getListProyek().add(proyek);
         }
         proyek.setListPekerja(tempList);
-        
+
         var updateProyek = proyekDb.save(proyek);
         return proyekToProyekResponseDTO(updateProyek);
     }
@@ -154,7 +154,7 @@ public class ProyekRestServiceImpl implements ProyekRestService{
     public boolean deleteProyekById(UUID id) {
         // Check if the project exists
         var proyek = proyekDb.findById(id);
-        
+
         if (proyek.isPresent()) {
             // Delete the project if found
             proyekDb.delete(proyek.get());
@@ -165,5 +165,27 @@ public class ProyekRestServiceImpl implements ProyekRestService{
         }
     }
 
+    @Override
+    public List<ProyekResponseDTO> searchProyekByNama(String nama) {
+        List<Proyek> proyekList = proyekDb.findByNamaContainingIgnoreCase(nama);
+        List<ProyekResponseDTO> proyekResponseDTOList = new ArrayList<>();
 
+        for (Proyek proyek : proyekList) {
+            proyekResponseDTOList.add(proyekToProyekResponseDTO(proyek));
+        }
+
+        return proyekResponseDTOList;
+    }
+
+    @Override
+    public List<ProyekResponseDTO> getAllProyek() {
+        List<Proyek> tempProyek = proyekService.getAllProyek();
+        List<ProyekResponseDTO> proyekResponseDTOList = new ArrayList<>();
+
+        for (Proyek proyek : tempProyek) {
+            proyekResponseDTOList.add(proyekToProyekResponseDTO(proyek));
+        }
+        return proyekResponseDTOList;
+
+    }
 }
