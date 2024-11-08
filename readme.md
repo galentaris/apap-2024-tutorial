@@ -516,3 +516,123 @@ Kesimpulan dari pengerjaan tutorial JMeter dan JConsole adalah bahwa kedua alat 
 
 ### Apa yang belum saya pahami
 - Saya masih bingung apa itu grafik loaded yang ada pada JConsole (grafik di ujung kiri bawah).
+
+## Tutorial 7
+### Apa yang telah saya pelajari hari ini
+Dalam mengerjakan Tutorial 7 ini, saya mempelajari dasar-dasar pengembangan aplikasi frontend menggunakan Vue.js, khususnya dalam mengimplementasikan fitur CRUD (Create, Read, Update, Delete) melalui integrasi dengan Vue Router dan Pinia untuk state management. Saya juga belajar bagaimana menggunakan Tailwind CSS untuk mempercantik tampilan dengan gaya yang responsif dan modern. Selain itu, saya memahami pentingnya konfigurasi CORS pada Spring Boot agar aplikasi Vue.js dapat mengakses API secara lintas domain, serta bagaimana menyiapkan struktur folder yang rapi untuk menyimpan komponen, state, dan rute aplikasi. Pengalaman ini memberikan gambaran yang lebih mendalam tentang pengembangan aplikasi web yang interaktif dan user-friendly dengan teknologi modern.
+
+### PERTANYAAN
+1. Jelaskan apa saja maksud dari pilihan konfigurasi pada awal inisialisasi proyek vue!
+
+Jawaban:
+Pada saat inisialisasi proyek Vue menggunakan Vue CLI, terdapat beberapa pilihan konfigurasi yang dapat membantu dalam memulai proyek sesuai dengan kebutuhan. Pertama, terdapat Preset Default (recommended) yang mencakup alat-alat dasar seperti Babel dan ESLint. Pilihan ini merupakan titik awal standar yang cocok untuk sebagian besar proyek Vue, memberikan konfigurasi bawaan yang efisien dan siap pakai untuk berbagai kebutuhan umum sehingga memungkinkan langsung mulai mengembangkan aplikasi tanpa konfigurasi tambahan. Selanjutnya, terdapat pilihan Manually select features yang memberikan fleksibilitas untuk memilih fitur-fitur tertentu yang ingin disertakan dalam proyek. Beberapa fitur yang dapat dipilih meliputi TypeScript untuk dukungan penulisan kode dengan pemeriksaan tipe yang lebih kuat, Progressive Web App (PWA) Support yang menambahkan fitur untuk membuat aplikasi web progresif sehingga aplikasi Vue dapat diakses secara offline dan memberikan pengalaman layaknya aplikasi native, serta Router yang memungkinkan pengaturan perutean halaman dalam aplikasi dengan Vue Router, memudahkan navigasi antar halaman dalam aplikasi. Selain itu, terdapat Vuex untuk mengelola status atau state global aplikasi, CSS Pre-processors seperti Sass atau Less yang memungkinkan penulisan kode CSS yang lebih modular dan memiliki fitur tambahan dibandingkan dengan CSS standar, dan Linter / Formatter seperti ESLint atau Prettier untuk memastikan konsistensi dan kualitas kode dalam proyek.
+
+Selain opsi di atas, Vue CLI juga menyediakan pilihan Use a preset, di mana konfigurasi proyek yang telah dibuat sebelumnya dapat disimpan sebagai preset untuk digunakan kembali di proyek mendatang, atau memilih preset yang dibuat oleh komunitas yang mungkin telah disesuaikan dengan kebutuhan tertentu. Setelah memilih fitur-fitur yang diinginkan, Vue CLI akan menghasilkan struktur proyek yang sesuai, lengkap dengan file konfigurasi dan dependensi yang diperlukan untuk menjalankan proyek berdasarkan preferensi yang telah ditentukan. Dengan pilihan konfigurasi ini, Vue CLI memberikan fleksibilitas tinggi kepada pengguna untuk memulai proyek Vue dengan setup yang sesuai kebutuhan, baik untuk proyek sederhana maupun aplikasi yang lebih kompleks.
+
+Referensi:
+https://cli.vuejs.org/guide/creating-a-project.html
+
+2. Apa itu vite? apakah kita dapat menggunakan vue tanpa vite? Jelaskan!
+
+Jawaban:
+Vite adalah alat pengembangan yang dikembangkan oleh Evan You, pencipta Vue.js, dengan tujuan mempercepat proses pengembangan aplikasi web. Vite menggunakan esbuild untuk mengkompilasi kode secara instan saat dibutuhkan, sehingga setiap perubahan pada kode langsung terlihat di browser tanpa memuat ulang halaman. Pendekatan ini membuat proses pengembangan lebih cepat dan efisien, terutama pada proyek besar, karena mengurangi waktu tunggu dan mempercepat siklus pengembangan.
+
+Meskipun Vite menawarkan keunggulan dalam kecepatan dan pengalaman pengembangan, Vue.js tetap bisa digunakan tanpa Vite. Sebelum adanya Vite, pengembang Vue.js umumnya menggunakan alat lain seperti Webpack atau Parcel, yang masih bisa digunakan hingga kini. Vue.js juga dapat dijalankan tanpa alat pengembangan khusus jika proyeknya sederhana. Vite adalah pilihan tambahan yang dapat meningkatkan produktivitas, tetapi tidak wajib untuk menggunakan Vue.js.
+
+Referensi:
+https://buildwithangga.com/tips/apa-itu-vite-dan-manfaatnya-pada-web-development
+
+3. Jelaskan masing-masing fungsi dari assets, components, router, stores, dan view pada proyek aplikasi Vue JS!
+
+Jawaban:
+
+Pada proyek aplikasi Vue.js, terdapat beberapa folder penting yang berfungsi untuk mengorganisir berbagai elemen aplikasi secara terstruktur. Folder assets digunakan untuk menyimpan aset statis seperti gambar, font, dan file CSS. Aset-aset ini dapat diimpor ke dalam komponen atau file lain dalam proyek untuk mendukung tampilan dan fungsi antarmuka. Pengorganisasian aset dalam folder ini memudahkan akses dan manajemen file statis dalam skala proyek yang lebih besar.
+
+Folder components adalah tempat untuk menyimpan komponen Vue yang dapat digunakan kembali. Komponen-komponen ini adalah bagian modular dari antarmuka pengguna, seperti tombol, formulir, header, dan elemen UI lainnya yang lebih kecil. Setiap komponen biasanya disimpan dalam file .vue yang memiliki struktur lengkap, termasuk template, script, dan gaya. Folder router berisi file konfigurasi untuk Vue Router, pustaka perutean resmi untuk Vue.js yang mengatur navigasi antar halaman atau komponen dalam aplikasi. File utama dalam folder ini biasanya adalah index.js atau router.js, yang berisi definisi rute dan komponen mana yang harus ditampilkan ketika suatu rute tertentu diakses.
+
+Folder store berfungsi sebagai tempat menyimpan file terkait Vuex, pustaka manajemen status global untuk Vue.js. Dengan Vuex, status aplikasi dapat dikelola secara terpusat, yang mempermudah akses dan pengelolaan data yang dibutuhkan oleh beberapa komponen sekaligus. File utama seperti store.js atau index.js di dalam folder ini mendefinisikan elemen-elemen seperti status, mutasi, tindakan, dan getter untuk mengatur data secara efisien. Terakhir, folder views digunakan untuk menyimpan file .vue yang mewakili tampilan halaman utama dalam aplikasi. Tampilan ini biasanya merupakan kumpulan komponen yang lebih besar dan mewakili satu halaman penuh, berbeda dengan komponen yang lebih modular dan berfokus pada elemen UI yang lebih kecil.
+
+Referensi:
+https://cli.vuejs.org/guide/creating-a-project.html
+
+4. Kenapa agar Vue JS dapat mengakses REST API yang ada pada Spring Boot, kalian harus menambahkan konfigurasi CORS terlebih dahulu?
+
+Jawaban:
+Agar Vue.js dapat mengakses REST API yang disediakan oleh Spring Boot, diperlukan konfigurasi CORS (Cross-Origin Resource Sharing) pada Spring Boot. CORS adalah mekanisme keamanan pada browser yang mengontrol akses permintaan HTTP antar domain yang berbeda. Tanpa konfigurasi ini, browser akan memblokir permintaan dari aplikasi Vue.js ke API Spring Boot jika keduanya berjalan di domain atau port yang berbeda, karena browser menganggap permintaan lintas-domain ini berpotensi berbahaya.
+
+Konfigurasi CORS penting karena beberapa alasan. Pertama, dari sisi keamanan web, CORS membantu mencegah serangan seperti Cross-Site Scripting (XSS) dan Cross-Site Request Forgery (CSRF) dengan memastikan hanya sumber yang diizinkan yang dapat mengakses server. Kedua, selama pengembangan, frontend dan backend sering berjalan di domain atau port yang berbeda, misalnya localhost:8080 untuk backend dan localhost:5173 untuk frontend. Tanpa konfigurasi CORS, browser akan memblokir permintaan lintas-domain ini. Dengan konfigurasi CORS, aplikasi frontend dapat berkomunikasi dengan backend, memberikan pengalaman pengguna yang lancar.
+
+Untuk mengaktifkan CORS pada Spring Boot, konfigurasi dapat dilakukan di kelas konfigurasi atau langsung di metode controller. Berikut adalah contoh sederhana yang menambahkan izin CORS untuk beberapa metode HTTP dari domain http://localhost:5173:
+
+```
+package apap.tutorial.manpromanpro;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class CorsConfig {
+
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+        return new WebMvcConfigurer() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                registry.addMapping("/**")
+                        .allowedOrigins("http://localhost:5173")
+                        .allowedMethods("GET", "POST", "PUT", "DELETE")
+                        .allowedHeaders("*")
+                        .allowCredentials(true);
+            }
+        };
+    }
+}
+```
+Konfigurasi ini memungkinkan Vue.js untuk mengakses API di Spring Boot dengan aman, mendukung komunikasi lintas domain yang diperlukan selama pengembangan dan produksi.
+
+Referensi:
+https://docs.spring.io/spring-security/reference/
+
+5. Jelaskan apa kegunaan interface pada typescript dan apa perbedaannya dengan types serta kapan harus menggunakan yang mana!
+
+Jawaban:
+Interface dalam TypeScript berfungsi untuk mendefinisikan bentuk atau struktur dari suatu objek. Dengan interface, struktur objek yang digunakan dalam kode akan menjadi lebih terprediksi dan konsisten, karena TypeScript akan memastikan bahwa objek tersebut memiliki properti dan tipe yang sesuai dengan definisi dalam interface. Misalnya, interface ProjectInterface di bawah ini mendefinisikan struktur dari objek proyek, yang mencakup properti seperti id, nama, status, tanggalMulai, dan lain-lain, serta objek developer dan listPekerja yang masing-masing menggunakan tipe lain yaitu DeveloperInterface dan PekerjaInterface[].
+
+```
+import type { PekerjaInterface } from '@/interfaces/pekerja.interface'
+import type { DeveloperInterface } from '@/interfaces/developer.interface'
+
+export interface ProjectInterface {
+    id: string,
+    nama: string,
+    deskripsi: string,
+    status: string,
+    tanggalMulai: string,
+    tanggalSelesai: string,
+    createdAt: Date,
+    updatedAt: Date,
+    developer: DeveloperInterface,
+    listPekerja: PekerjaInterface[]
+}
+
+export interface ProjectRequestInterface {
+    nama: string,
+    deskripsi: string,
+    status: string,
+    tanggalMulai: string,
+    tanggalSelesai: string,
+    developer: string,
+}
+```
+Type di TypeScript juga bisa mendefinisikan tipe data, tetapi memiliki fleksibilitas yang lebih luas dibandingkan interface. Type dapat digunakan untuk mendefinisikan objek, union, intersection, dan berbagai kombinasi tipe lainnya. Misalnya, type memungkinkan penggabungan tipe atau union seperti Animal & Human, yang menggabungkan dua struktur objek. Perbedaan utama antara interface dan type terletak pada ekstensibilitas dan deklarasi penggabungan (declaration merging). Hanya interface yang mendukung deklarasi penggabungan, sehingga memudahkan penambahan properti pada interface yang sudah ada.
+
+Dalam praktiknya, interface lebih disarankan untuk mendefinisikan bentuk objek yang akan digunakan dalam class atau objek yang mungkin akan diperluas (extended). Type lebih cocok untuk kasus-kasus yang memerlukan tipe data fleksibel, seperti union atau intersection. Namun, dalam banyak kasus, interface dan type dapat digunakan secara bergantian, dan pilihan penggunaannya lebih didasarkan pada kebutuhan spesifik dan struktur aplikasi yang sedang dibangun.
+
+Referensi:
+https://www.typescriptlang.org/docs/handbook/interfaces.html
+
+
+### Apa yang belum saya pahami
+- Saya masih belum terbiasa menggunakan framework Vue.js

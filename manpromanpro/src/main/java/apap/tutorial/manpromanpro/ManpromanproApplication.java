@@ -35,7 +35,7 @@ public class ManpromanproApplication {
 			PekerjaService pekerjaService) {
 		return args -> {
 			var faker = new Faker(new Locale("in-ID"));
-            int jumlahData = 100;
+            int jumlahData = 10;
 
             // Generate Proyeks, Developers, and Pekerjas
             for (int i = 0; i < jumlahData; i++) {

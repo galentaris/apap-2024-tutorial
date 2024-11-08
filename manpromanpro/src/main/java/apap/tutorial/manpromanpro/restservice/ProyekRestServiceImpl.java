@@ -177,4 +177,15 @@ public class ProyekRestServiceImpl implements ProyekRestService {
         return proyekResponseDTOList;
     }
 
+    @Override
+    public List<ProyekResponseDTO> getAllProyek() {
+        List<Proyek> tempProyek = proyekService.getAllProyek();
+        List<ProyekResponseDTO> proyekResponseDTOList = new ArrayList<>();
+
+        for (Proyek proyek : tempProyek) {
+            proyekResponseDTOList.add(proyekToProyekResponseDTO(proyek));
+        }
+        return proyekResponseDTOList;
+
+    }
 }
