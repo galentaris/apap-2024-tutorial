@@ -14,4 +14,6 @@ public interface ProyekRestService {
     ProyekResponseDTO getProyekById(UUID idProyek);
     ProyekResponseDTO updateProyekRest(UpdateProyekRequestRestDTO proyekDTO);
     boolean deleteProyekById(UUID id) throws Exception;
+    List<ProyekResponseDTO> searchProyekByNama(String nama);
+    List<ProyekResponseDTO> getAllProyek();
 }

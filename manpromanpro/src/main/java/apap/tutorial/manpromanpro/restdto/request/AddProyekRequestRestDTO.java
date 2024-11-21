@@ -1,5 +1,6 @@
 package apap.tutorial.manpromanpro.restdto.request;
 
+import java.util.ArrayList;
 import java.util.Date;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -23,8 +24,7 @@ public class AddProyekRequestRestDTO {
     @NotBlank(message = "Nama proyek tidak boleh kosong")
     private String nama;
 
-    @NotBlank(message = "Deskripsi proyek tidak boleh kosong")
-    private String deskripsi;
+    private String deskripsi = "testing";
 
     @NotNull(message = "Tanggal mulai tidak boleh kosong")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
@@ -41,7 +41,6 @@ public class AddProyekRequestRestDTO {
     @NotNull(message = "Developer harus dipilih")
     private Long developer;
 
-    @NotNull(message = "Pekerja proyek tidak boleh kosong")
-    private List<Long> listPekerja;
+    private List<Long> listPekerja = new ArrayList<>();
 
 }
