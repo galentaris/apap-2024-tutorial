@@ -639,39 +639,31 @@ https://www.typescriptlang.org/docs/handbook/interfaces.html
 
 ## Tutorial 8
 ### Apa yang telah saya pelajari hari ini
-...
+Setelah mengikuti Tutorial 8, saya mempelajari konsep otentikasi dan otorisasi dalam pengembangan aplikasi berbasis Spring Boot. Saya memahami perbedaan antara otentikasi, yang memastikan pengguna memiliki akses ke sistem, dan otorisasi, yang mengatur hak akses pengguna berdasarkan perannya. Selain itu, saya belajar mengimplementasikan otentikasi menggunakan Spring Boot Starter Security dan mengamankan endpoint dengan JWT (Json Web Token). Saya juga memahami cara menyimpan password dalam bentuk hashed untuk meningkatkan keamanan data. Melalui tutorial ini, saya mampu membangun fitur login dan logout, mengelola role pengguna seperti Admin, Project Manager, dan Human Resource, serta memahami cara memvalidasi token JWT untuk melindungi API dari akses yang tidak sah. Pengalaman ini memperkaya pemahaman saya dalam membangun aplikasi yang aman dan terstruktur.
 
 ### PERTANYAAN
 
 1. Apa perbedaan antara encryption dan hashing? Mana yang lebih baik untuk penyimpanan password?
 
 Jawaban:
-...
-
-Referensi:
+Perbedaan utama antara enkripsi dan hashing terletak pada tujuan dan sifat transformasi data. Enkripsi adalah proses mengubah data menjadi format yang hanya dapat dibaca kembali oleh pihak yang memiliki kunci dekripsi. Sebaliknya, hashing adalah proses mengubah data menjadi nilai unik tetap (hash) yang tidak dapat dibalik kembali ke data asli. Untuk penyimpanan kata sandi, hashing lebih disarankan karena sifatnya yang satu arah, sehingga bahkan jika hash dicuri, data asli tidak dapat direkonstruksi. Selain itu, penggunaan algoritma hashing yang aman seperti bcrypt atau Argon2 memberikan perlindungan tambahan dengan penambahan salt untuk mencegah serangan rainbow table.
 
 2. Apa yang membuat spring meredirect pengguna ke /login ketika pertama kali membuka localhost:8080?
 
 Jawaban:
-...
+Spring meredirect pengguna ke halaman login pertama kali saat membuka localhost:8080 karena konfigurasi default dari Spring Security. Framework ini secara otomatis mengamankan semua endpoint aplikasi dan mengharuskan pengguna untuk melakukan otentikasi sebelum mengakses sumber daya tertentu. Ketika pengguna belum terautentikasi, Spring Security akan mengarahkan mereka ke URL login yang telah dikonfigurasi, biasanya /login.
 
 3. Kapan method loadUserByUsername ini dipanggil?
 Jawaban:
-...
-
-Referensi:
+Method loadUserByUsername dipanggil oleh Spring Security selama proses otentikasi, khususnya saat pengguna mencoba login dengan memberikan username dan password. Metode ini bertugas untuk mengambil data pengguna dari database berdasarkan username yang diberikan. Data tersebut kemudian dikonversi ke dalam bentuk objek UserDetails yang berisi informasi pengguna seperti username, password (yang sudah di-hash), dan otorisasi (role).
 
 4. Apa makna dari anotasi order serta mengapa jwtFilterChain ada di order 1 dan webFilterChain ada di order 2?
 Jawaban:
-...
-
-Referensi:
+Anotasi @Order menentukan prioritas eksekusi filter dalam Spring Security. Filter dengan order lebih rendah (misalnya 1) akan dieksekusi lebih awal dibandingkan filter dengan order lebih tinggi (misalnya 2). Dalam kasus ini, jwtFilterChain diberi prioritas 1 untuk memastikan semua request dengan path /api/** divalidasi token JWT-nya sebelum dilanjutkan ke filter lain. Sementara itu, webFilterChain dengan order 2 menangani request non-API seperti halaman HTML
 
 5. Apa fungsi digunakannya method exceptionHandling pada jwtFilterChain? Jelaskan untuk masing-masing exception yang ditangani, yaitu autheticationEntryPoint dan accessDeniedHandler
 Jawaban:
-...
-
-Referensi:
+Method exceptionHandling pada jwtFilterChain digunakan untuk mengatur penanganan berbagai jenis pengecualian yang mungkin terjadi saat validasi token JWT. Pengecualian authenticationEntryPoint menangani kasus ketika pengguna tidak terautentikasi (belum memiliki token atau token tidak valid) dengan memberikan respons seperti kode status HTTP 401 (Unauthorized). Sementara itu, accessDeniedHandler menangani situasi di mana pengguna terautentikasi tetapi tidak memiliki izin untuk mengakses sumber daya tertentu, dengan memberikan respons seperti kode status HTTP 403 (Forbidden).
 
 ### Apa yang belum saya pahami
-- Saya masih belum terbiasa menggunakan framework Vue.js
+- Saya mengalami trouble saat proses flutter run

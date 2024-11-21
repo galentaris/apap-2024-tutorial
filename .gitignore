@@ -422,4 +422,8 @@ gradle-app.setting
 # Java heap dump
 *.hprof
 
+# Exclude flutter project lib and test directory
+!tutorial8-flutter/lib/
+!tutorial8-flutter/test/
+
 # End of https://www.toptal.com/developers/gitignore/api/intellij+all,visualstudiocode,notepadpp,windows,macos,linux,vim,node,vue,vuejs,venv,gradle,maven
