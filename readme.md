@@ -636,3 +636,42 @@ https://www.typescriptlang.org/docs/handbook/interfaces.html
 
 ### Apa yang belum saya pahami
 - Saya masih belum terbiasa menggunakan framework Vue.js
+
+## Tutorial 8
+### Apa yang telah saya pelajari hari ini
+...
+
+### PERTANYAAN
+
+1. Apa perbedaan antara encryption dan hashing? Mana yang lebih baik untuk penyimpanan password?
+
+Jawaban:
+...
+
+Referensi:
+
+2. Apa yang membuat spring meredirect pengguna ke /login ketika pertama kali membuka localhost:8080?
+
+Jawaban:
+...
+
+3. Kapan method loadUserByUsername ini dipanggil?
+Jawaban:
+...
+
+Referensi:
+
+4. Apa makna dari anotasi order serta mengapa jwtFilterChain ada di order 1 dan webFilterChain ada di order 2?
+Jawaban:
+...
+
+Referensi:
+
+5. Apa fungsi digunakannya method exceptionHandling pada jwtFilterChain? Jelaskan untuk masing-masing exception yang ditangani, yaitu autheticationEntryPoint dan accessDeniedHandler
+Jawaban:
+...
+
+Referensi:
+
+### Apa yang belum saya pahami
+- Saya masih belum terbiasa menggunakan framework Vue.js

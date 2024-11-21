@@ -1,79 +1,76 @@
 package apap.tutorial.manpromanpro;
 
-import apap.tutorial.manpromanpro.model.Developer;
-import apap.tutorial.manpromanpro.model.Pekerja;
-import apap.tutorial.manpromanpro.model.Proyek;
-import apap.tutorial.manpromanpro.repository.DeveloperDb;
-import apap.tutorial.manpromanpro.service.DeveloperService;
-import apap.tutorial.manpromanpro.service.ProyekService;
-import apap.tutorial.manpromanpro.service.PekerjaService;
-import apap.tutorial.manpromanpro.dto.request.AddProyekRequestDTO;
-import com.github.javafaker.Faker;
+import apap.tutorial.manpromanpro.model.Role;
+import apap.tutorial.manpromanpro.model.UserModel;
+import apap.tutorial.manpromanpro.repository.RoleDb;
+import apap.tutorial.manpromanpro.repository.UserDb;
+import apap.tutorial.manpromanpro.restservice.UserRestService;
+
 import jakarta.transaction.Transactional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.Bean;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 @SpringBootApplication
 public class ManpromanproApplication {
-	public static void main(String[] args) {
-		SpringApplication.run(ManpromanproApplication.class, args);
-	}
 
-	@Bean
-	@Transactional
-	CommandLineRunner run(ProyekService proyekService, DeveloperService developerService,
-			PekerjaService pekerjaService) {
-		return args -> {
-			var faker = new Faker(new Locale("in-ID"));
-            int jumlahData = 10;
+    public static void main(String[] args) {
+        SpringApplication.run(ManpromanproApplication.class, args);
+    }
 
-            // Generate Proyeks, Developers, and Pekerjas
-            for (int i = 0; i < jumlahData; i++) {
-                // Generate Developer
-                Developer developer = new Developer();
-                developer.setNama(truncateToLength(faker.name().fullName(), 30));
-                developer.setAlamat(truncateToLength(faker.address().fullAddress(), 255));
-                developer.setTanggalBerdiri(faker.date().birthday(1, 20));
-                developer.setEmail(faker.internet().emailAddress());
-                var savedDeveloper = developerService.addDeveloper(developer);
-
-                // Generate Pekerja
-                Pekerja pekerja = new Pekerja();
-                pekerja.setNama(faker.name().fullName());
-                pekerja.setUsia(faker.number().numberBetween(20, 60));
-                pekerja.setPekerjaan(truncateToLength(faker.job().title(), 30)); // Ensuring max 30 chars
-                pekerja.setBiografi(truncateToLength(faker.lorem().paragraph(), 255));
-                var savedPekerja = pekerjaService.addPekerja(pekerja);
-
-                // Generate Proyek
-                Proyek proyek = new Proyek();
-                proyek.setNama(truncateToLength(faker.company().buzzword(), 30));
-                proyek.setDeskripsi(truncateToLength(faker.lorem().sentence(), 255));
-                proyek.setTanggalMulai(faker.date().past(365, TimeUnit.DAYS));
-                proyek.setTanggalSelesai(faker.date().future(365, TimeUnit.DAYS));
-                proyek.setStatus("STARTED");
-                proyek.setDeveloper(savedDeveloper);
-
-                // Assign pekerja to proyek
-                List<Pekerja> pekerjaList = new ArrayList<>();
-                pekerjaList.add(savedPekerja);
-                proyek.setListPekerja(pekerjaList);
-                proyekService.addProyek(proyek);
+    @Bean
+    @Transactional
+    CommandLineRunner run(RoleDb roleDb, UserDb userDb, UserRestService userService) {
+        return args -> {
+            if (roleDb.findByRole("Admin").orElse(null) == null) {
+                Role adminRole = new Role();
+                adminRole.setRole("Admin");
+                roleDb.save(adminRole);
             }
-		};
-	}
 
-	private String truncateToLength(String value, int maxLength) {
-        return (value.length() > maxLength) ? value.substring(0, maxLength) : value;
+            if (roleDb.findByRole("Human Resource").orElse(null) == null) {
+                Role hrRole = new Role();
+                hrRole.setRole("Human Resource");
+                roleDb.save(hrRole);
+            }
+
+            if (roleDb.findByRole("Project Manager").orElse(null) == null) {
+                Role pmRole = new Role();
+                pmRole.setRole("Project Manager");
+                roleDb.save(pmRole);
+            }
+
+            if (userDb.findByUsername("admin") == null) {
+                UserModel adminUser = new UserModel();
+                adminUser.setName("Admin");
+                adminUser.setUsername("admin");
+                adminUser.setPassword(userService.hashPassword("admin"));
+                adminUser.setRole(roleDb.findByRole("Admin").orElse(null));
+                userDb.save(adminUser);
+            }
+
+            // Dummy User untuk Human Resource
+            if (userDb.findByUsername("hr") == null) {
+                UserModel hrUser = new UserModel();
+                hrUser.setName("Human Resource");
+                hrUser.setUsername("hr");
+                hrUser.setPassword(userService.hashPassword("hr"));
+                hrUser.setRole(roleDb.findByRole("Human Resource").orElse(null));
+                userDb.save(hrUser);
+            }
+
+            // Dummy User untuk Project Manager
+            if (userDb.findByUsername("pm") == null) {
+                UserModel pmUser = new UserModel();
+                pmUser.setName("Project Manager");
+                pmUser.setUsername("pm");
+                pmUser.setPassword(userService.hashPassword("pm"));
+                pmUser.setRole(roleDb.findByRole("Project Manager").orElse(null));
+                userDb.save(pmUser);
+            }
+        };
     }
 }
