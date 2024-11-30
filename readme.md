@@ -667,3 +667,43 @@ Method exceptionHandling pada jwtFilterChain digunakan untuk mengatur penanganan
 
 ### Apa yang belum saya pahami
 - Saya mengalami trouble saat proses flutter run
+
+## Tutorial 8
+### Apa yang telah saya pelajari hari ini
+Setelah mengikuti Tutorial 8, saya mempelajari konsep otentikasi dan otorisasi dalam pengembangan aplikasi berbasis Spring Boot. Saya memahami perbedaan antara otentikasi, yang memastikan pengguna memiliki akses ke sistem, dan otorisasi, yang mengatur hak akses pengguna berdasarkan perannya. Selain itu, saya belajar mengimplementasikan otentikasi menggunakan Spring Boot Starter Security dan mengamankan endpoint dengan JWT (Json Web Token). Saya juga memahami cara menyimpan password dalam bentuk hashed untuk meningkatkan keamanan data. Melalui tutorial ini, saya mampu membangun fitur login dan logout, mengelola role pengguna seperti Admin, Project Manager, dan Human Resource, serta memahami cara memvalidasi token JWT untuk melindungi API dari akses yang tidak sah. Pengalaman ini memperkaya pemahaman saya dalam membangun aplikasi yang aman dan terstruktur.
+
+### PERTANYAAN
+
+1. Jelaskan isi dari masing-masing field pada docker-compose.yml yang kamu gunakan!
+
+Jawaban:
+...
+
+2. Apakah satu file Dockerfile bisa digunakan untuk melakukan build image dan container lebih dari satu service (Contohnya: satu file Dockerfile bisa melakukan build image dan container untuk ManproManpro dan RomanConverter) ? Berikan pendapatmu!
+
+Jawaban:
+...
+
+3. Perhatikan konfigurasi untuk service ManproManpro pada Docker Compose, kamu mungkin sadar bahwa kamu menambahkan environment variable yang key-value mirip seperti pada .env, dalam hal ini jika kamu menambahkan environment pada Docker Compose dan .env dengan variable key sama namun value nya berbeda, maka value manakah yang akan digunakan? Berikan pendapatmu!
+
+Jawaban:
+...
+
+4. Melanjutkan pertanyaan 2, pada value environment variable DATABASE_URL_DEV dan ROMAN_API_URL kamu mengubah alamat IP menjadi nama service, berikan pendapatmu mengapa kamu perlu mengubah menjadi nama service dan kapan kamu bisa menggunakan nama service sebagai pengganti alamat IP?
+
+Jawaban:
+...
+
+5. Sertakan screenshot container yang sedang berjalan (versi gui atau cli, pilih salah satu). Apa itu docker images, docker container, docker network dan docker volume?
+
+Jawaban:
+![alt text](readmeimage/tut-9-no5.png)
+![alt text](image.png)
+
+6. Apa perbedaan command “docker compose up” dengan “docker compose build”? Dan mengapa saat kamu menjalankan command “docker compose down” image yang sudah kita build atau pull masih tersimpan pada device kamu?
+
+Jawaban:
+
+
+### Apa yang belum saya pahami
+- 

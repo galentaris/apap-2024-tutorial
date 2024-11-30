@@ -72,6 +72,8 @@ public class WebSecurityConfig {
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(new AntPathRequestMatcher("/css/**")).permitAll()
                         .requestMatchers(new AntPathRequestMatcher("/js/**")).permitAll()
+                        .requestMatchers(new AntPathRequestMatcher("/roman/**")).permitAll()
+
                         // Home page dapat diakses oleh semua role yang sah
                         .requestMatchers("/", "/unauthorized").hasAnyAuthority("Admin", "Human Resource", "Project Manager")
                         // Akses khusus untuk HR
