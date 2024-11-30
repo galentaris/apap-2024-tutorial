@@ -724,5 +724,17 @@ Jawaban:
 
 Jawaban:
 
+13. Sertakan screenshot fullscreen saat Anda menampilkan list image dan container yang sudah kamu filter ketika sudah berhasil men-deploy aplikasi menggunakan CI/CD! 
+
+Jawaban:
+
+14. Sertakan screenshot fullscreen saat Anda mengakses apap-xxx.cs.ui.ac.id dan mengakses endpoint /roman/convert-roman/XXMMVI  ketika sudah berhasil men-deploy aplikasi menggunakan CI/CD! 
+
+Jawaban:
+
+15. Apakah saat kamu mengakses endpoint yang dilakukan pada pertanyaan 14 ini server bisa mengembalikan respons? Berikan alasan kamu mengapa fetch API masih bisa dilakukan meskipun service RomanConverter tidak di-expose secara publik?
+
+Jawaban:
+
 ### Apa yang belum saya pahami
 - 
