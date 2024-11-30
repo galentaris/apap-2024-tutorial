@@ -677,22 +677,28 @@ Setelah mengikuti Tutorial 8, saya mempelajari konsep otentikasi dan otorisasi d
 1. Jelaskan isi dari masing-masing field pada docker-compose.yml yang kamu gunakan!
 
 Jawaban:
-...
+Pada file docker-compose.yml, terdapat beberapa field yang memiliki peran penting dalam menyusun konfigurasi untuk layanan-layanan Docker. Field version digunakan untuk menentukan versi sintaksis Docker Compose yang diterapkan, sehingga memastikan bahwa konfigurasi tersebut kompatibel dan mendukung fitur-fitur tertentu. Field services berfungsi untuk mendefinisikan berbagai layanan atau container yang akan dijalankan, seperti RomanConverter, ManproManpro, dan database. Setiap layanan ini dilengkapi dengan konfigurasi tersendiri, seperti image yang dipilih, pengaturan ports untuk pemetaan port, environment variables untuk pengaturan konfigurasi lingkungan, dan volumes untuk memastikan data tetap terjaga. Sedangkan field networks digunakan untuk mengatur jaringan yang menghubungkan antar container, yang memungkinkan komunikasi antar layanan berjalan dengan aman dan terisolasi.
 
 2. Apakah satu file Dockerfile bisa digunakan untuk melakukan build image dan container lebih dari satu service (Contohnya: satu file Dockerfile bisa melakukan build image dan container untuk ManproManpro dan RomanConverter) ? Berikan pendapatmu!
 
 Jawaban:
-...
+Secara umum, tidak disarankan untuk menggunakan satu Dockerfile untuk membangun image dan container untuk beberapa layanan sekaligus. Setiap layanan dalam arsitektur microservices biasanya memiliki kebutuhan dan dependensi yang berbeda, seperti konfigurasi lingkungan dan base image yang digunakan. Dengan memisahkan Dockerfile untuk setiap layanan, kamu dapat menyesuaikan konfigurasi setiap layanan sesuai kebutuhannya, serta menjaga fleksibilitas dalam pengembangan dan pemeliharaan.
+
+Penggunaan Dockerfile terpisah juga memudahkan dalam penskalaan layanan secara independen dan mempercepat proses debugging dan deployment. Pendekatan ini mendukung prinsip modularitas dan scalability dalam arsitektur microservices, serta meningkatkan efektivitas pengelolaan layanan melalui Docker Compose. Sebaliknya, satu Dockerfile untuk beberapa layanan akan menambah kompleksitas, mengurangi fleksibilitas, dan sulit dikelola ketika ada perubahan spesifik pada masing-masing layanan.
 
 3. Perhatikan konfigurasi untuk service ManproManpro pada Docker Compose, kamu mungkin sadar bahwa kamu menambahkan environment variable yang key-value mirip seperti pada .env, dalam hal ini jika kamu menambahkan environment pada Docker Compose dan .env dengan variable key sama namun value nya berbeda, maka value manakah yang akan digunakan? Berikan pendapatmu!
 
 Jawaban:
-...
+Jika terdapat environment variable dengan kunci yang sama di dalam Docker Compose dan file .env, maka nilai yang digunakan adalah nilai yang didefinisikan dalam Docker Compose. Docker Compose memiliki prioritas lebih tinggi, sehingga akan menimpa nilai yang ada di file .env. Mekanisme ini memungkinkan pengembang untuk menyesuaikan konfigurasi lingkungan secara dinamis, terutama saat melakukan deployment atau pengujian, tanpa perlu mengubah file .env yang sering digunakan sebagai konfigurasi default di lingkungan lokal atau pengembangan.
+
+Penting untuk diketahui bahwa Docker Compose membaca environment variable baik dari file .env maupun langsung dari konfigurasi di dalam file docker-compose.yml. Jika suatu variabel tidak ditemukan di docker-compose.yml, Docker Compose akan mencoba mencari nilai tersebut di dalam file .env. Ini memberi fleksibilitas dalam mengelola konfigurasi di berbagai lingkungan, memisahkan pengaturan default dan pengaturan yang lebih spesifik untuk setiap tahap deploy (misalnya, staging atau production).
 
 4. Melanjutkan pertanyaan 2, pada value environment variable DATABASE_URL_DEV dan ROMAN_API_URL kamu mengubah alamat IP menjadi nama service, berikan pendapatmu mengapa kamu perlu mengubah menjadi nama service dan kapan kamu bisa menggunakan nama service sebagai pengganti alamat IP?
 
 Jawaban:
-...
+Mengubah alamat IP menjadi nama service dalam konteks Docker Compose memudahkan komunikasi antar container dalam satu jaringan Docker. Dengan menggunakan nama service, Docker secara otomatis mengonfigurasi DNS internal untuk memetakan nama tersebut ke alamat IP yang relevan, sehingga memungkinkan container-container yang berada dalam satu jaringan untuk saling berkomunikasi tanpa perlu mengetahui alamat IP secara eksplisit. Ini sangat berguna dalam arsitektur microservices di mana banyak layanan saling berinteraksi, memungkinkan pengelolaan yang lebih dinamis.
+
+Nama service dapat digunakan sebagai pengganti alamat IP saat kontainer-kontainer berada dalam satu jaringan Docker yang sama, karena jaringan internal Docker mengatasi resolusi nama tersebut. Keuntungannya adalah nama service tetap konsisten meskipun alamat IP kontainer berubah setiap kali kontainer tersebut dijalankan. Hal ini meningkatkan portabilitas dan fleksibilitas aplikasi, terutama dalam konteks pengembangan dan deployment, di mana perubahan alamat IP tidak lagi menjadi masalah yang harus dihadapi pengembang.
 
 5. Sertakan screenshot container yang sedang berjalan (versi gui atau cli, pilih salah satu). Apa itu docker images, docker container, docker network dan docker volume?
 
@@ -700,29 +706,57 @@ Jawaban:
 ![alt text](readmeimage/tut-9-no5.png)
 ![alt text](image.png)
 
+Docker images adalah template read-only yang berisi instruksi untuk membangun Docker container. Image ini seperti cetakan yang menggambarkan bagaimana sebuah aplikasi dan dependensinya harus dikemas dan dijalankan. Docker container adalah instance yang berjalan dari image tersebut, di mana setiap kontainer merupakan lingkungan terisolasi yang menjalankan aplikasi dengan seluruh dependensinya, serta berfungsi sebagai unit eksekusi dalam Docker.
+
+Docker network memungkinkan kontainer untuk saling berkomunikasi dalam jaringan yang aman dan terstruktur, baik antar kontainer dalam satu aplikasi maupun dengan jaringan eksternal. Hal ini mempermudah pengaturan koneksi antar layanan di dalam arsitektur microservices. 
+
+Sementara itu, Docker volume digunakan untuk menyimpan data secara terpisah dari kontainer, memastikan data tetap ada meskipun kontainer dihapus atau diperbarui. Dengan volume, manajemen data menjadi lebih fleksibel dan memungkinkan persistensi data untuk aplikasi yang memerlukan penyimpanan jangka panjang.
+
 6. Apa perbedaan command “docker compose up” dengan “docker compose build”? Dan mengapa saat kamu menjalankan command “docker compose down” image yang sudah kita build atau pull masih tersimpan pada device kamu?
 
 Jawaban:
+Perintah docker compose up digunakan untuk membangun dan menjalankan kontainer berdasarkan konfigurasi di docker-compose.yml. Secara otomatis, jika image yang diperlukan belum ada, Docker Compose akan membangun image terlebih dahulu sebelum menjalankan kontainer. Sedangkan perintah docker compose build hanya berfokus pada proses pembuatan atau pembaruan image tanpa menjalankan kontainer. Ini berguna jika hanya perlu memperbarui image, misalnya setelah melakukan perubahan pada Dockerfile atau konfigurasi layanan.
+
+Ketika menjalankan docker compose down, image yang telah dibangun tetap tersimpan karena perintah ini hanya menghentikan dan menghapus kontainer yang sedang berjalan, bukan image atau volume yang digunakan. Desain ini sengaja dibuat agar image yang sudah ada dapat digunakan kembali pada eksekusi berikutnya, sehingga menghemat waktu dan sumber daya komputasi. Dengan cara ini, pengembang tidak perlu membangun ulang image setiap kali menjalankan kembali docker compose up setelah docker compose down.
 
 8. Apa fungsi dari SSH keys yang Anda buat dengan menggunakan ssh-keygen? Apa perbedaan antara file ~/.ssh/deployer_apap.pub dan ~/.ssh/deployer_apap ?
 
 Jawaban:
+SSH keys yang dibuat dengan ssh-keygen berfungsi untuk menyediakan metode otentikasi yang lebih aman antara klien dan server tanpa memerlukan kata sandi. Proses ini menggunakan pasangan kunci publik dan kunci privat untuk memastikan bahwa komunikasi antara klien dan server terenkripsi dan hanya dapat diakses oleh pihak yang sah.
+
+File ~/.ssh/deployer_apap.pub adalah kunci publik yang dapat dibagikan dengan server atau layanan yang ingin diakses. Kunci publik digunakan untuk mengenkripsi data yang hanya bisa didekripsi oleh kunci privat yang sesuai. Sedangkan file ~/.ssh/deployer_apap adalah kunci privat yang bersifat rahasia dan harus disimpan dengan sangat aman. Kunci privat digunakan untuk mendekripsi data yang telah dienkripsi menggunakan kunci publik. Pasangan kunci publik dan privat ini memungkinkan autentikasi yang aman, di mana hanya pemilik kunci privat yang dapat mengakses layanan yang mengenali kunci publiknya, tanpa perlu menukar kata sandi setiap kali terhubung.
 
 9. Mengapa kamu perlu mendefinisikan variabel? Apakah boleh kamu memasukkan secara langsung value yang sifatnya secret langsung ke .gitlab-ci.yml tanpa kamu assign dulu ke variabel?
 
 Jawaban:
+Mendefinisikan variabel dalam konteks CI/CD sangat penting untuk menjaga keamanan dan fleksibilitas pengelolaan aplikasi. Dengan menggunakan variabel, kita bisa menghindari penyimpanan informasi sensitif seperti kredensial atau kunci rahasia langsung dalam kode sumber, yang dapat meningkatkan potensi kebocoran data atau penyalahgunaan informasi. Hal ini juga mempermudah pengelolaan konfigurasi aplikasi di berbagai lingkungan tanpa harus mengubah kode.
+
+Tidak disarankan untuk memasukkan value secret secara langsung ke dalam file .gitlab-ci.yml, karena hal ini akan membahayakan keamanan sistem. Jika value rahasia diletakkan di file tersebut, informasi sensitif dapat terlihat oleh siapa saja yang memiliki akses ke repositori, bahkan jika repositori tersebut bersifat privat. Sebaiknya, gunakan fitur variabel lingkungan yang disediakan oleh CI/CD platform, seperti GitLab CI/CD variables, untuk menyimpan data sensitif dengan aman. Dengan cara ini, data sensitif dapat dipisahkan dari kode sumber, menjaga keamanan dan mematuhi praktik terbaik dalam pengelolaan konfigurasi dan data.
 
 10. Apa perbedaan pipeline, stage, dan job?
 
 Jawaban:
+Dalam konteks CI/CD, pipeline adalah proses otomatisasi yang mencakup serangkaian langkah yang dilakukan dari awal hingga akhir, mulai dari pengujian hingga deployment. Pipeline ini mencakup seluruh siklus hidup aplikasi, memastikan bahwa setiap tahap berjalan secara otomatis dan konsisten.
+
+Stage adalah tahapan logis yang mengelompokkan beberapa job terkait dalam pipeline, seperti tahap build, test, dan deploy. Setiap stage berfungsi untuk mengorganisir proses dalam kategori yang jelas. 
+
+Sementara itu, job adalah unit kerja spesifik yang dijalankan dalam sebuah stage, seperti kompilasi kode, menjalankan pengujian, atau membangun image Docker. 
+
+Secara hierarkis, pipeline terdiri dari beberapa stage, dan setiap stage bisa berisi satu atau lebih job yang dieksekusi secara berurutan atau paralel, tergantung pada pengaturan konfigurasi.
 
 11. Jelaskan masing-masing stage beserta job yang dikerjakan pada CI/CD yang telah kamu definisikan!
 
 Jawaban:
+Dalam konfigurasi CI/CD tersebut, terdapat beberapa stage yang memiliki peran khusus dalam alur otomatisasi pengembangan. Stage build berfokus pada kompilasi dan persiapan artifact aplikasi. Pada stage ini, terdapat job yang membangun file JAR untuk aplikasi RomanConverter dan ManproManpro menggunakan Gradle. Proses ini memastikan bahwa aplikasi siap untuk diuji dan didistribusikan.
+
+Stage test bertugas untuk menjalankan pengujian otomatis pada aplikasi, meskipun dalam tutorial ini pengujian tersebut di-skip. Stage deploy bertanggung jawab untuk mendistribusikan aplikasi yang sudah siap, dengan job yang mencakup pembuatan dan pengunggahan Docker image ke registry, serta melakukan deployment ke server menggunakan Docker Compose. Setiap stage memiliki tujuan untuk memastikan kualitas perangkat lunak melalui build dan pengujian yang tepat, serta mempermudah distribusi dengan melakukan deployment secara otomatis ke server yang dituju.
 
 12. Apa itu docker registry? Apakah kamu bisa me-push docker image selain ke docker registry (misalnya google container registry)?
 
 Jawaban:
+Docker registry adalah layanan penyimpanan yang terstruktur untuk menyimpan, mengelola, dan mendistribusikan Docker image. Registry berfungsi seperti repositori kode, memungkinkan tim pengembang untuk berbagi, mengelola versi, dan memanage image Docker secara terpusat. Ini membuat proses distribusi dan kolaborasi antar tim pengembang menjadi lebih efisien dan terorganisir.
+
+Meskipun Docker registry adalah metode standar untuk menyimpan dan berbagi image, Docker image juga bisa dipush ke layanan penyimpanan lain, seperti Google Container Registry, Amazon Elastic Container Registry (ECR), atau Azure Container Registry. Setiap platform cloud ini menyediakan registry khusus dengan fitur-fitur dan integrasi yang disesuaikan dengan ekosistem masing-masing. Pemilihan registry ini tergantung pada kebutuhan spesifik terkait infrastruktur, keamanan, dan integrasi dengan layanan cloud yang digunakan dalam proyek.
 
 13. Sertakan screenshot fullscreen saat Anda menampilkan list image dan container yang sudah kamu filter ketika sudah berhasil men-deploy aplikasi menggunakan CI/CD! 
 
