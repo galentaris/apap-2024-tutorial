@@ -704,6 +704,25 @@ Jawaban:
 
 Jawaban:
 
+8. Apa fungsi dari SSH keys yang Anda buat dengan menggunakan ssh-keygen? Apa perbedaan antara file ~/.ssh/deployer_apap.pub dan ~/.ssh/deployer_apap ?
+
+Jawaban:
+
+9. Mengapa kamu perlu mendefinisikan variabel? Apakah boleh kamu memasukkan secara langsung value yang sifatnya secret langsung ke .gitlab-ci.yml tanpa kamu assign dulu ke variabel?
+
+Jawaban:
+
+10. Apa perbedaan pipeline, stage, dan job?
+
+Jawaban:
+
+11. Jelaskan masing-masing stage beserta job yang dikerjakan pada CI/CD yang telah kamu definisikan!
+
+Jawaban:
+
+12. Apa itu docker registry? Apakah kamu bisa me-push docker image selain ke docker registry (misalnya google container registry)?
+
+Jawaban:
 
 ### Apa yang belum saya pahami
 - 
